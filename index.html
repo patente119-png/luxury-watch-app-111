@@ -2212,13 +2212,23 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 .graduation-outfit-card.v22-cached::after{content:'AI';position:absolute;right:3px;top:3px;padding:1px 3px;border-radius:4px;background:rgba(6,78,59,.88);color:#a7f3d0;font-size:6px;font-weight:900}
 .graduation-outfit-card{position:relative}
+.brand-logo {
+        position: absolute;
+        top: 38%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        opacity: 0.6;
+        z-index: 9999;
+        pointer-events: none;
+    }
 </style>
-
 </head>
 <body>
-  <div class="viewport-wrapper" id="viewportWrapper">
+<div class="viewport-wrapper" id="viewportWrapper">
     <div class="scaler" id="scalerElement">
-      <div class="watch-container">
+        <div class="watch-container">
+            <img src="투명로고.png" class="brand-logo" alt="로고">
         <div class="strap-top"><div class="strap-gradient"></div></div>
 
         <div class="watch-case-row">
