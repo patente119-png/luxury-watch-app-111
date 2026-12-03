@@ -668,8 +668,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
     .dial-sunray { width:100%; height:100%; position:relative; overflow:hidden; }
     .background-layer {
-      position:absolute; inset:0; z-index:1; overflow:hidden; background:#000; isolation:isolate;
-    }
+      position:absolute; inset:0; z-index:1; overflow:hidden;
+      background:radial-gradient(circle at 50% 42%, #0e285c 0%, #071633 65%, #030b1c 100%);
+      isolation:isolate;
+}
     .bg-media-element {
       position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; z-index:1;
       filter:brightness(.75); opacity:0; transform:scale(1.02);
@@ -2087,7 +2089,67 @@ window.addEventListener('DOMContentLoaded', async () => {
       filter:brightness(1.02) contrast(1.06) saturate(1.02) !important;
       image-rendering:auto !important;
     }
+.hour-gold-tip,
+.minute-gold-tip {
+  filter:
+    drop-shadow(0 1px 2px rgba(0, 0, 0, .75))
+    drop-shadow(0 0 6px rgba(255, 224, 90, .75))
+    drop-shadow(0 0 14px rgba(255, 190, 20, .45)) !important;
+}
 
+@keyframes secondMeteorGlow {
+  0% {
+    opacity: .96;
+    filter:
+      drop-shadow(0 1px 3px rgba(0, 0, 0, .75))
+      drop-shadow(0 0 6px rgba(255, 248, 220, .65))
+      drop-shadow(0 0 14px rgba(255, 210, 90, .42));
+  }
+  50% {
+    opacity: 1;
+    filter:
+      drop-shadow(0 1px 3px rgba(0, 0, 0, .8))
+      drop-shadow(0 0 10px rgba(255, 253, 245, .95))
+      drop-shadow(0 0 22px rgba(255, 225, 130, .75))
+      drop-shadow(0 0 36px rgba(255, 185, 55, .52));
+  }
+  100% {
+    opacity: .96;
+    filter:
+      drop-shadow(0 1px 3px rgba(0, 0, 0, .75))
+      drop-shadow(0 0 6px rgba(255, 248, 220, .65))
+      drop-shadow(0 0 14px rgba(255, 210, 90, .42));
+  }
+}
+
+.second-meteorite-wrap::before {
+  animation: secondMeteorFallbackGlow 5.8s ease-in-out infinite !important;
+}
+
+@keyframes secondMeteorFallbackGlow {
+  0% {
+    box-shadow:
+      inset -6px -7px 10px rgba(80, 38, 0, .5),
+      inset 5px 4px 8px rgba(255, 247, 210, .55),
+      0 0 8px rgba(255, 242, 190, .55),
+      0 0 18px rgba(255, 198, 85, .35);
+  }
+  50% {
+    box-shadow:
+      inset -6px -7px 10px rgba(80, 38, 0, .5),
+      inset 5px 4px 8px rgba(255, 247, 210, .75),
+      0 0 12px rgba(255, 252, 242, .95),
+      0 0 24px rgba(255, 222, 130, .72),
+      0 0 38px rgba(255, 180, 50, .48);
+  }
+  100% {
+    box-shadow:
+      inset -6px -7px 10px rgba(80, 38, 0, .5),
+      inset 5px 4px 8px rgba(255, 247, 210, .55),
+      0 0 8px rgba(255, 242, 190, .55),
+      0 0 18px rgba(255, 198, 85, .35);
+  }
+}
   </style>
 
 <style>
@@ -2217,7 +2279,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   top: 48%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 210px;
+  width: 88%;
+  max-width: 340px;
   height: auto;
   opacity: 0.85;
   z-index: 6;
