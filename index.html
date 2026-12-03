@@ -2167,14 +2167,17 @@ window.addEventListener('DOMContentLoaded', async () => {
 .graduation-outfit-card{position:relative}
 
 .brand-logo {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 60%;
-    opacity: 0.8;
-    z-index: 9999;
-    pointer-events: none;
+  position: absolute;
+  top: 48%; /* 시계 중앙 균형에 맞춘 세로 위치 (필요시 50%로 조절) */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68%; /* 다이얼 너비 대비 로고 크기 */
+  max-width: 250px;
+  height: auto;
+  opacity: 0.85;
+  z-index: 5; /* 배경(1) 위, 시계 바늘(25) 아래 */
+  pointer-events: none; /* 터치 및 클릭 방해 금지 */
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75)); /* 배경이 밝아도 글씨가 잘 보이도록 은은한 그림자 */
 }
 </style>
 </head>
@@ -2182,7 +2185,7 @@ window.addEventListener('DOMContentLoaded', async () => {
  <div class="viewport-wrapper" id="viewportWrapper">
     <div class="scaler" id="scalerElement">
       <div class="watch-container">
-        <img src="투명로고.png" class="brand-logo" alt="로고">
+        
         <div class="strap-top"><div class="strap-gradient"></div></div>
 
         <div class="watch-case-row">
@@ -2208,7 +2211,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                   <img id="defaultBackground" data-default-space="1" src="https://images.unsplash.com/photo-1464802686167-b939a6910659?q=80&w=1450&auto=format&fit=crop" class="bg-media-element is-active" alt="강원도 산간 느낌의 자연 별하늘 기본 배경">
                   <div id="defaultStarEffects" class="default-star-effects" aria-hidden="true"></div>
                 </div>
-
+                <img src="투명로고.png" class="brand-logo" alt="로고">
                 <div class="top-controls">
                   <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY v3.2.40 · graduation main apply fixed">⚙️</button>
 
