@@ -2458,32 +2458,9 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
                     <button type="button" id="recordBtn" class="btn-custom action-primary" onclick="toggleRecording()">🎙 녹음</button>
                     <button type="button" id="playAudioBtn" class="btn-custom" onclick="playRecordedAudio()">▶ 재생</button>
                     <button type="button" id="stopAudioBtn" class="btn-custom" onclick="stopAllPlayback()">■ 중지</button>
+                    <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
-                    <button type="button" class="btn-custom" onclick="toggleCategoryNarrationMenu(event)">🔊 카테고리 낭독</button>
-                    <div id="categoryNarrationMenu" class="category-narration-menu" hidden>
-                      <select id="userCategorySelect" class="style-select" title="낭독 카테고리" onchange="updateCategoryNarrationHint()">
-                        <option value="general" selected>⏳ 기본 · 시간편지</option>
-                        <option value="family">👨‍👩‍👧 가족 · 부모님</option>
-                        <option value="youth">🎓 청춘 · 동창</option>
-                        <option value="hometown">🚉 고향 · 여행</option>
-                        <option value="love">💌 사랑 · 부부</option>
-                        <option value="friend">🤝 친구 · 우정</option>
-                        <option value="graduation">🎒 졸업 · 새출발</option>
-                        <option value="life">🌙 인생 · 추억</option>
-                      </select>
-
-                      <select id="narratorSelect" class="style-select" title="낭독 목소리">
-                        <option value="female" selected>여성 낭독</option>
-                        <option value="male">남성 낭독</option>
-                      </select>
-                      <select id="narratorMoodSelect" style="display:none" aria-hidden="true">
-                        <option value="warm" selected>warm</option>
-                        <option value="calm">calm</option>
-                        <option value="bright">bright</option>
-                      </select>
-                      <button type="button" class="btn-custom action-primary" onclick="playCategoryNarration()">▶ 성우 + 내 목소리 + 성우</button>
-                      <button type="button" class="btn-custom" onclick="stopCategoryNarration()">■ 낭독 중지</button>
-                      <div id="categoryNarrationHint" class="category-narration-hint"></div>
+                    
                     </div>
 
                     <input type="file" id="voiceFileUpload" accept="audio/*,.mp3,.m4a,.wav,.webm,.ogg" style="display:none">
@@ -3957,7 +3934,123 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       openCopyrightGuide();
       return false;
     }
+    let screenMediaRecorder = null;
+    let screenRecordStream = null;
+    let screenRecordChunks = [];
 
+    function updateScreenRecordButtonUI(isRecording) {
+           const btn = document.getElementById('screenRecordBtn');
+           if (!btn) return;
+           if (isRecording) {
+              btn.textContent = '⏹ 화면녹화 중지';
+              btn.classList.add('active');
+           } else {
+              btn.textContent = '🎥 화면녹화';
+              btn.classList.remove('active');
+           }
+      }
+
+    function stopScreenRecordingTracks() {
+           if (screenRecordStream) {
+             screenRecordStream.getTracks().forEach(track => track.stop());
+             screenRecordStream = null;
+           }
+       }
+
+    async function startScreenRecording() {
+           if (screenMediaRecorder && screenMediaRecorder.state === 'recording') return;
+
+           if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+             window.showToast?.('이 브라우저는 화면녹화를 지원하지 않습니다');
+             return;
+           }
+
+           try {
+             const stream = await navigator.mediaDevices.getDisplayMedia({
+                  video: { frameRate: 30 },
+                  audio: true
+             });
+
+             screenRecordStream = stream;
+             screenRecordChunks = [];
+
+             const mimeCandidates = [
+                    'video/webm;codecs=vp9,opus',
+                    'video/webm;codecs=vp8,opus',
+                    'video/webm',
+                    'video/mp4'
+             ];
+             const mimeType = mimeCandidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
+
+             screenMediaRecorder = mimeType
+                 ? new MediaRecorder(stream, { mimeType })
+                 : new MediaRecorder(stream);
+
+              screenMediaRecorder.ondataavailable = (event) => {
+                  if (event.data && event.data.size > 0) {
+                    screenRecordChunks.push(event.data);
+                 }
+             };
+
+             const videoTrack = stream.getVideoTracks()[0];
+              if (videoTrack) {
+                videoTrack.onended = () => {
+                    if (screenMediaRecorder && screenMediaRecorder.state === 'recording') {
+                      screenMediaRecorder.stop();
+                 }
+             };
+         }
+
+         screenMediaRecorder.onstop = () => {
+             const finalType = screenMediaRecorder?.mimeType || mimeType || 'video/webm';
+             const blob = new Blob(screenRecordChunks, { type: finalType });
+             screenRecordChunks = [];
+             stopScreenRecordingTracks();
+             screenMediaRecorder = null;
+             updateScreenRecordButtonUI(false);
+
+             if (blob.size > 0) {
+               window.screenRecordingBlob = blob;
+               window.recordedAudioBlob = blob;
+               window.recordedAudioSource = 'screen';
+               window.remoteAudioUrl = '';
+               window.showToast?.('🎥 화면녹화가 완료되었습니다');
+            } else {
+               window.showToast?.('녹화된 영상 데이터가 없습니다');
+            }
+       };
+
+       screenMediaRecorder.start();
+       updateScreenRecordButtonUI(true);
+       window.showToast?.('🎥 화면녹화를 시작했습니다');
+    } catch (err) {
+       stopScreenRecordingTracks();
+       screenMediaRecorder = null;
+       updateScreenRecordButtonUI(false);
+       if (err?.name !== 'NotAllowedError') {
+          window.showToast?.('화면녹화를 시작할 수 없습니다');
+       }
+     }
+  }
+
+ function stopScreenRecording() {
+     if (screenMediaRecorder && screenMediaRecorder.state === 'recording') {
+        screenMediaRecorder.stop();
+    } else {
+        stopScreenRecordingTracks();
+        updateScreenRecordButtonUI(false);
+     }
+   }
+
+  async function toggleScreenRecording() {
+        if (screenMediaRecorder && screenMediaRecorder.state === 'recording') {
+             stopScreenRecording();
+   } else {
+      await startScreenRecording();
+    }
+  }
+
+  window.toggleScreenRecording = toggleScreenRecording;
     function openScreenRecordingFilePicker(){
       if(hasCopyrightConsent()){
         document.getElementById('screenRecordUpload')?.click();
