@@ -937,6 +937,9 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
       padding:5px 16px;
       min-height:40px;
       box-sizing:border-box;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      white-space: nowrap;
       display:flex;
       align-items:center;
       gap:10px;
