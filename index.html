@@ -464,6 +464,9 @@
           window.__lastShareMessage = shareMessage;
           window.__lastSavedDocId = docId;
 
+          // ▼ 추가할 부분: 마지막 저장 ID를 브라우저에 남기고 현재 주소도 ?id=...로 맞춤
+          localStorage.setItem('timeRelayLastSavedId', docId);
+          window.history.replaceState({}, '', `${location.pathname}?id=${encodeURIComponent(docId)}`);          
           const box=document.getElementById('savedLinkBox');
           const input=document.getElementById('savedLinkInput');
           const title=document.querySelector('#savedLinkBox .saved-link-title');
@@ -522,20 +525,35 @@
     window.addEventListener('DOMContentLoaded', () => {
       const btn = document.getElementById('recordBtn');
       if (btn) btn.title = '목소리를 녹음합니다';
+        // 창을 닫거나 새로고침할 때 마지막으로 보던 화면 상태를 기억
+      window.addEventListener('pagehide', () => {
+      const bgLayer = document.getElementById('backgroundLayer');
+      const isDefaultSpace = bgLayer?.classList.contains('default-space-active');
+      if (isDefaultSpace) {
+        // 마지막으로 본 화면이 기본 밤하늘이면 이전 저장 ID를 비워서 밤하늘로 열리게 함
+        localStorage.removeItem('timeRelayLastSavedId');
+      }
     });
+  });
 
 window.addEventListener('DOMContentLoaded', async () => {
       const queryId = new URLSearchParams(location.search).get('id');
       const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
       const docId = queryId || hashParams.get('id');
 
+      if (!docId) {const queryId = new URLSearchParams(location.search).get('id');
+      const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      const savedLastId = localStorage.getItem('timeRelayLastSavedId');
+      const docId = queryId || hashParams.get('id') || savedLastId;
+
       if (!docId) {
-        // 공유 링크라면 반드시 id가 있어야 한다. id가 없으면 상대방의 로컬 상태가
-        // 잘못 표시될 수 있으므로 기본 주소 접속임을 명확히 알린다.
         await window.restoreLocalState?.();
         window.showToast?.('ℹ️ 기본 화면입니다 · 공유 링크에는 ?id=watch_...가 필요합니다');
         return;
       }
+
+// 본인이 저장한 마지막 문서를 다시 여는 경우(주소에 id가 없었거나 같은 id일 때)
+const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === savedLastId;}
 
       window.__openedWatchId = docId;
       window.__isSharedRelayPage = true;
@@ -6071,7 +6089,7 @@ const V17_TEACHER_IMAGE = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
 
     // ---------- 스타일 ----------
     const contentInput=document.getElementById('dialContentInput');
-    updateNarrationLengthGuide(contentInput?.value || '');
+    window.updateNarrationLengthGuide?.(contentInput?.value || '');
     document.getElementById('fontFamilySelect').addEventListener('change',e=>contentInput.style.fontFamily=e.target.value);
     window.updateStorySceneUI?.();
     document.getElementById('fontSizeSelect').addEventListener('change',e=>contentInput.style.fontSize=e.target.value);
