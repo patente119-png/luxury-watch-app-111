@@ -883,16 +883,7 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
       max-height:none;
       overflow:visible;
     }
-    .graduation-main-button{
-      border-color:rgba(246,211,101,.62)!important;
-      color:#fff3b0!important;
-      background:rgba(92,62,8,.22)!important;
-    }
-    .graduation-main-button:hover{
-      border-color:#f6d365!important;
-      color:#fff8d8!important;
-      background:rgba(120,82,10,.34)!important;
-    }
+    
     .btn-custom {
       background:var(--ui-bg-soft); border:1px solid var(--ui-border);
       color:var(--ui-text); font-size:11.5px; font-weight:650;
@@ -928,26 +919,28 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
       z-index:100; opacity:0; pointer-events:none; transition:opacity .3s ease; white-space:nowrap;
     }
     .calendar-window {
-      position: absolute;
-      top: auto;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      max-width: calc(100% - 64px);
-      box-sizing: border-box;
+      position:absolute;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(10,14,22,.88);
+      border:1.5px solid var(--ui-border-strong);
+      padding:5px 16px;
+      min-height:40px;
+      box-sizing:border-box;
+      max-width: calc(100% - 24px);
       overflow: hidden;
       white-space: nowrap;
       display:flex;
       align-items:center;
       gap:10px;
       font-family:'Inter',sans-serif;
-      box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 14px                                                   
-      rgba(125,211,252,.12),0 6px 16px rgba(0,0,0,.6);
+      box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 14px rgba(125,211,252,.12),0 6px 16px rgba(0,0,0,.6);
       z-index:70;
       border-radius:6px;
       touch-action:none;
       cursor:grab;
-    
+    }
     .calendar-window.dragging { cursor:grabbing; }
     .cal-year-month { font-size:13px; font-weight:800; color:var(--ui-text); letter-spacing:1.2px; }
     .cal-divider { width:1.5px; height:16px; background:var(--ui-border); }
@@ -1164,109 +1157,7 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
       background:rgba(2,6,23,.46);
       text-align:left;
     }
-    .category-narration-menu .style-select{width:100%;}
-    .graduation-main-panel{
-      width:244px;
-      max-height:360px;
-      overflow:auto;
-      z-index:96;
-      border-left:1.5px solid rgba(200,210,220,.9);
-      border-radius:8px;
-      background:rgba(8,14,24,.97);
-      box-shadow:0 10px 28px rgba(0,0,0,.82);
-    }
-    .graduation-main-panel .graduation-outfit-grid{
-      grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-    .graduation-outfit-wrap{
-      display:grid;
-      gap:5px;
-      padding:6px;
-      border:1px solid rgba(246,211,101,.24);
-      border-radius:7px;
-      background:rgba(2,6,23,.52);
-    }
-    .graduation-outfit-wrap[hidden]{display:none !important;}
-    .graduation-outfit-title{
-      font-size:10px;
-      font-weight:900;
-      color:#fde68a;
-      text-align:center;
-      letter-spacing:.2px;
-    }
-    .graduation-outfit-grid{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:4px;
-    }
-    .graduation-outfit-card{
-      min-height:104px!important;
-      display:flex!important;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:2px;
-      white-space:normal!important;
-      line-height:1.15!important;
-      text-align:center!important;
-    }
-    .graduation-outfit-card .go-icon{font-size:16px;line-height:1;}
-    .graduation-outfit-card .go-photo{
-      width:100%;
-      height:72px;
-      object-fit:cover;
-      border-radius:6px;
-      display:block;
-      background:#0b1220;
-      box-shadow:0 0 0 1px rgba(255,255,255,.08) inset;
-      pointer-events:none;
-    }
-    .graduation-outfit-card .go-name{pointer-events:none;}
-    .graduation-outfit-card{
-      cursor:pointer;
-      touch-action:manipulation;
-      user-select:none;
-      -webkit-user-select:none;
-    }
-    .graduation-outfit-preview{
-      display:grid;
-      gap:5px;
-      padding:5px;
-      border:1px solid rgba(246,211,101,.28);
-      border-radius:7px;
-      background:rgba(4,10,20,.72);
-    }
-    .graduation-outfit-preview img{
-      width:100%;
-      height:132px;
-      object-fit:cover;
-      border-radius:6px;
-      display:block;
-      background:#08111f;
-    }
-    .graduation-outfit-preview-name{
-      font-size:10.5px;
-      font-weight:900;
-      color:#fff3b0;
-      text-align:center;
-    }
-    .graduation-outfit-card .go-name{
-      font-size:9.5px;
-      font-weight:800;
-      padding-top:2px;
-    }
-    .graduation-outfit-card.is-selected{
-      border-color:#f6d365!important;
-      background:rgba(120,82,10,.24)!important;
-      color:#fff7d6!important;
-      box-shadow:0 0 0 1px rgba(246,211,101,.36) inset;
-    }
-    .graduation-outfit-note{
-      font-size:8.8px;
-      color:#cbd5e1;
-      line-height:1.3;
-      text-align:left;
-    }
+    
     .compact-action-panel .btn-custom,
     .compact-action-panel label.btn-custom{
       min-height:29px;
@@ -2011,122 +1902,7 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
       background:rgba(2,8,23,.42);
     }
 
-    /* v5: 졸업의상 선택창 컴팩트 모드 */
-    .graduation-main-panel{
-      width:190px !important;
-      max-height:305px !important;
-      overflow:auto !important;
-      left:166px !important;
-      top:58px !important;
-    }
-    .graduation-outfit-wrap{
-      gap:4px !important;
-      padding:5px !important;
-    }
-    .graduation-outfit-title{
-      font-size:9.5px !important;
-    }
-    .graduation-outfit-preview{
-      display:none !important;
-    }
-    .graduation-outfit-note{
-      display:none !important;
-    }
-    .graduation-outfit-grid{
-      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-      gap:3px !important;
-    }
-    .graduation-outfit-card{
-      min-height:76px !important;
-      padding:3px !important;
-      gap:2px !important;
-      border-radius:5px !important;
-    }
-    .graduation-outfit-card .go-photo{
-      height:52px !important;
-      object-fit:cover !important;
-      border-radius:4px !important;
-    }
-    .graduation-outfit-card .go-name{
-      font-size:8.2px !important;
-      line-height:1.05 !important;
-      padding-top:1px !important;
-    }
-    .graduation-main-panel .style-select{
-      min-height:27px !important;
-      padding:3px 5px !important;
-      font-size:9.5px !important;
-    }
-
-    /* 졸업/직업 사진은 기본 배경보다 밝고 또렷하게 표시 */
-    .background-layer.graduation-photo-active .bg-media-element{
-      filter:brightness(.98) contrast(1.05) saturate(1.03) !important;
-      image-rendering:auto;
-    }
-
-  
-    /* v6: 졸업의상 선택창 최소화 - 큰 미리보기/설명 완전 제거 */
-    #graduationMainPanel{
-      width:166px !important;
-      max-height:270px !important;
-      left:171px !important;
-      top:66px !important;
-      padding:5px !important;
-      overflow-y:auto !important;
-      overflow-x:hidden !important;
-      border-radius:7px !important;
-    }
-    #graduationOutfitWrap{
-      display:grid !important;
-      gap:4px !important;
-      padding:0 !important;
-    }
-    #graduationOutfitPreview,
-    #graduationOutfitNote{
-      display:none !important;
-      width:0 !important;
-      height:0 !important;
-      min-height:0 !important;
-      padding:0 !important;
-      margin:0 !important;
-      border:0 !important;
-      overflow:hidden !important;
-    }
-    #graduationOutfitGrid{
-      display:grid !important;
-      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-      gap:4px !important;
-    }
-    #graduationOutfitGrid .graduation-outfit-card{
-      min-height:74px !important;
-      height:auto !important;
-      padding:2px !important;
-      gap:1px !important;
-    }
-    #graduationOutfitGrid .go-photo{
-      width:100% !important;
-      height:54px !important;
-      object-fit:cover !important;
-      object-position:center 42% !important;
-      border-radius:4px !important;
-    }
-    #graduationOutfitGrid .go-name{
-      font-size:7.7px !important;
-      line-height:1.05 !important;
-      padding:1px 0 0 !important;
-    }
-    #graduationMainPanel .graduation-outfit-title{
-      font-size:9px !important;
-      line-height:1.2 !important;
-      padding:1px 0 2px !important;
-    }
-    #graduationMainPanel .style-select{
-      height:25px !important;
-      min-height:25px !important;
-      padding:2px 4px !important;
-      font-size:9px !important;
-    }
-
+     
     /* 메인 시계 사진: 텍스트 카드가 아니라 인물 사진 자체를 선명하게 표시 */
     .background-layer.graduation-photo-active .bg-media-element{
       filter:brightness(1.02) contrast(1.06) saturate(1.02) !important;
@@ -2200,130 +1976,57 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
       0 0 5px rgba(255, 246, 175, .9),
       0 0 11px rgba(255, 196, 35, .65);
   }
-}  </style>
+}  
+/* 날짜박스·설정 버튼·메뉴 패널 4면 둥근 테두리 안착 고정 */
+.top-controls {
+  top: 26px !important;
+  left: 26px !important;
+  max-width: calc(100% - 52px) !important;
+  max-height: calc(100% - 52px) !important;
+}
+
+.calendar-window {
+  top: 26px !important;
+  right: 28px !important;
+  left: auto !important;
+  transform: none !important;
+  max-width: calc(100% - 104px) !important;
+  padding: 5px 12px !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+#backgroundPanel,
+#soundPanel,
+#saveSharePanel {
+  left: 146px !important;
+  max-width: calc(100% - 174px) !important;
+  max-height: 310px !important;
+  overflow-y: auto !important;
+}
+
+@media (max-width: 600px) {
+  .top-controls {
+    top: 22px !important;
+    left: 22px !important;
+    max-width: calc(100% - 44px) !important;
+    max-height: calc(100% - 44px) !important;
+  }
+  .calendar-window {
+    top: 22px !important;
+    right: 22px !important;
+    left: auto !important;
+    transform: none !important;
+    max-width: calc(100% - 92px) !important;
+    padding: 4px 10px !important;
+  }
+}</style>
+
+
+</script>
 
 <style>
-#graduationOutfitPreview,
-#graduationOutfitNote,
-.graduation-outfit-preview,
-.graduation-outfit-note{
-  display:none !important;
-  visibility:hidden !important;
-  width:0 !important;
-  height:0 !important;
-  min-height:0 !important;
-  max-height:0 !important;
-  padding:0 !important;
-  margin:0 !important;
-  border:0 !important;
-  overflow:hidden !important;
-}
-#graduationMainPanel{
-  width:166px !important;
-  max-height:270px !important;
-}
-#graduationOutfitGrid .graduation-outfit-card{
-  min-height:74px !important;
-}
-#graduationOutfitGrid .go-photo{
-  height:54px !important;
-  object-fit:cover !important;
-}
-</style>
-
-
-<style>
-/* V8: 졸업/직업 사진을 볼 때 시·분·초 장식(숫자/운석)을 가려 인물 사진을 깨끗하게 표시 */
-.dial-viewport.graduation-clean-photo .hand-pivot-container{
-  display:none !important;
-}
-
-/* 졸업/직업 사진은 인물 얼굴이 지나치게 잘리지 않도록 중심을 약간 위로 */
-.dial-viewport.graduation-clean-photo .bg-media-element.is-active{
-  object-position:center 38% !important;
-  filter:brightness(1.03) contrast(1.06) saturate(1.02) !important;
-}
-</style>
-
-
-<style>
-/* V15 안정화: 졸업/직업 사진은 완성 인물사진만 표시 */
-#graduationOutfitPreview,
-#graduationOutfitNote{
-  display:none !important;
-}
-.background-layer.graduation-photo-active .bg-media-element{
-  object-fit:cover !important;
-  object-position:center 38% !important;
-  filter:brightness(1.01) contrast(1.04) saturate(1.01) !important;
-  image-rendering:auto !important;
-}
-</style>
-
-
-<style>
-.graduation-engine-note{
-  font-size:7.2px;
-  line-height:1.2;
-  text-align:center;
-  color:#67e8f9;
-  font-weight:800;
-  padding-bottom:2px;
-}
-</style>
-
-
-<style>
-/* V22.5 · 얼굴 고정 + AI 미래 모습 생성 + 시간 기록 */
-#graduationMainPanel{width:182px!important;max-height:360px!important;}
-.v22-face-block{display:grid;gap:3px;padding:4px;border:1px solid rgba(56,189,248,.35);border-radius:6px;background:rgba(3,10,20,.72)}
-.v22-face-btn{border-color:#38bdf8!important;color:#e0f2fe!important;background:rgba(14,116,144,.2)!important;font-size:8.5px!important}
-.v22-face-clear{font-size:7.5px!important;min-height:24px!important}
-.v22-face-status{font-size:7.4px;line-height:1.25;text-align:center;color:#bae6fd;word-break:keep-all}
-.v22-face-status.ok{color:#86efac}.v22-face-status.busy{color:#fde68a}.v22-face-status.err{color:#fca5a5}
-#v22AiOverlay{position:absolute;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.66);backdrop-filter:blur(2px);border-radius:inherit;pointer-events:auto}
-#v22AiOverlay.show{display:flex}
-#v22AiOverlay .box{width:72%;padding:12px 10px;border:1px solid rgba(125,211,252,.7);border-radius:10px;background:rgba(5,14,28,.94);text-align:center;color:#e5f6ff;font-size:10px;line-height:1.45;box-shadow:0 0 22px rgba(56,189,248,.25)}
-#v22AiOverlay .spin{width:22px;height:22px;margin:0 auto 7px;border:3px solid rgba(255,255,255,.22);border-top-color:#67e8f9;border-radius:50%;animation:v22spin .8s linear infinite}
-@keyframes v22spin{to{transform:rotate(360deg)}}
-
-.v225-action-row{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
-.v225-action-row .btn-custom{font-size:7.2px!important;min-height:25px!important;padding:3px 4px!important}
-#v225SaveRecordBtn{border-color:#fbbf24!important;color:#fef3c7!important;background:rgba(146,64,14,.22)!important}
-#v225OpenRecordsBtn{border-color:#a78bfa!important;color:#ede9fe!important;background:rgba(91,33,182,.18)!important}
-#v225RegenerateBtn{grid-column:1/-1;border-color:#38bdf8!important;color:#e0f2fe!important;background:rgba(14,116,144,.18)!important}
-
-#v225RecordsModal{position:fixed;inset:0;z-index:30000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(2,6,23,.86);backdrop-filter:blur(5px)}
-#v225RecordsModal.show{display:flex}
-.v225-modal-card{width:min(760px,96vw);max-height:88vh;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(167,139,250,.5);border-radius:16px;background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(2,6,23,.98));box-shadow:0 24px 70px rgba(0,0,0,.45);color:#e5e7eb}
-.v225-modal-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.22)}
-.v225-modal-title{font-size:15px;font-weight:900;flex:1}
-.v225-modal-sub{font-size:11px;color:#94a3b8}
-.v225-modal-close,.v225-modal-btn{border:1px solid rgba(148,163,184,.35);border-radius:9px;background:rgba(30,41,59,.85);color:#e5e7eb;padding:7px 10px;cursor:pointer}
-.v225-modal-btn.primary{border-color:#8b5cf6;background:rgba(109,40,217,.28)}
-.v225-modal-btn:disabled{opacity:.38;cursor:not-allowed}
-.v225-record-toolbar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid rgba(148,163,184,.15);flex-wrap:wrap}
-#v225RecordCount{font-size:11px;color:#c4b5fd;margin-right:auto}
-#v225RecordList{padding:10px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
-.v225-record-card{position:relative;border:1px solid rgba(148,163,184,.24);border-radius:12px;overflow:hidden;background:rgba(15,23,42,.8)}
-.v225-record-card img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#020617}
-.v225-record-meta{padding:7px}
-.v225-record-name{font-size:11px;font-weight:900;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v225-record-date{font-size:9px;color:#94a3b8;margin-top:3px}
-.v225-record-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
-.v225-record-actions button{font-size:9px;padding:5px;border-radius:7px;border:1px solid rgba(148,163,184,.3);background:rgba(30,41,59,.9);color:#e5e7eb;cursor:pointer}
-.v225-record-check{position:absolute;left:7px;top:7px;z-index:2;width:20px;height:20px;accent-color:#8b5cf6}
-.v225-empty{grid-column:1/-1;padding:36px 12px;text-align:center;color:#94a3b8;font-size:12px}
-#v225CompareArea{display:none;padding:12px;overflow:auto}
-#v225CompareArea.show{display:block}
-.v225-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.v225-compare-item{border:1px solid rgba(148,163,184,.24);border-radius:12px;overflow:hidden;background:rgba(15,23,42,.8)}
-.v225-compare-item img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
-.v225-compare-label{padding:7px;text-align:center;font-size:10px;color:#e5e7eb}
-@media(max-width:520px){.v225-modal-card{max-height:92vh}.v225-compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.graduation-outfit-card.v22-cached::after{content:'AI';position:absolute;right:3px;top:3px;padding:1px 3px;border-radius:4px;background:rgba(6,78,59,.88);color:#a7f3d0;font-size:6px;font-weight:900}
-.graduation-outfit-card{position:relative}
 .brand-logo {
   position: absolute;
   top: 48%;
@@ -2348,7 +2051,7 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
 
         <div class="watch-case-row">
           <div class="titanium-frame">
-            <div class="dial-viewport" id="dialViewport"><div id="v22AiOverlay"><div class="box"><div class="spin"></div><div id="v22AiText">AI가 사진을 만드는 중입니다...</div><div style="margin-top:5px;font-size:7px;color:#94a3b8">원본 얼굴 + 얼굴 확대 참조를 함께 사용합니다. 마음에 들지 않으면 ‘현재 의상 다시 생성’을 눌러 새 결과를 만들 수 있습니다.</div></div></div>
+            <div class="dial-viewport" id="dialViewport">
               <div class="glass-reflection"></div>
               <div class="watch-toast" id="watchToast">준비 완료</div>
               <div id="compactWriter" class="compact-writer" hidden>
@@ -2377,7 +2080,6 @@ const isReopeningOwnSaved = !queryId && !hashParams.get('id') && docId === saved
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('soundPanel', event)">쓰기</button>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('saveSharePanel', event)">보내기</button>
-                    <button type="button" id="graduationMainBtn" class="btn-custom graduation-main-button" onclick="toggleGraduationMainPanel(event)">🎓 졸업</button>
                     <button type="button" class="btn-custom" onclick="resetUIPositions(); event.stopPropagation();">↺ 위치 복원</button>
                   </div>
 
@@ -6965,6 +6667,21 @@ window.addEventListener('DOMContentLoaded', () => {
     },true);
   });
 })();
+window.toggleGraduationMainPanel = function(event) {
+  event?.stopPropagation?.();
+  const panel = document.getElementById('graduationMainPanel');
+  if (panel) panel.hidden = true;
+};
+window.applyGraduationPhoto = function() {};
+window.selectGraduationOutfit = function() {};
+
+window.addEventListener('DOMContentLoaded', () => {
+  const viewport = document.getElementById('dialViewport');
+  const bgLayer = document.getElementById('backgroundLayer');
+  viewport?.classList.remove('graduation-clean-photo');
+  bgLayer?.classList.remove('graduation-photo-active');
+});
+
 </script>
 
 
