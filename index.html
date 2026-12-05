@@ -7101,6 +7101,156 @@ button[onclick*="Graduation" i],
     setTimeout(clampOpenSubPanels, 40);
   });
 })();
+/* [최종완성코드] 졸업 관련 제거·2차패널 보정·4면 경계 클램핑 */
+(function () {
+  function purgeGraduationElements() {
+    const selectors = [
+      '#graduationMainPanel',
+      '#v22AiOverlay',
+      'button[onclick*="graduation" i]',
+      '[id*="graduation" i]',
+      '[class*="graduation" i]'
+    ];
+
+    selectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        if (el && !el.closest('#dialViewport, .clock-face, .hand-pivot-container')) {
+          el.remove();
+        }
+      });
+    });
+
+    document.querySelectorAll('button, div, section, aside').forEach((el) => {
+      const txt = (el.textContent || '').trim();
+      const isLeafOrSmall = el.children.length <= 6 && txt.length < 400;
+      if (
+        isLeafOrSmall &&
+        (/졸업의상|미래의 나|전통 학사복|현대 학사복|한복 학사복|정장\s*졸업/.test(txt) ||
+          /^🎓\s*졸업$/.test(txt))
+      ) {
+        const target = el.closest('button') || el;
+        if (!target.id || !/dialViewport|mainMenuPanel|soundPanel|backgroundPanel|saveSharePanel/i.test(target.id)) {
+          target.remove();
+        }
+      }
+    });
+
+    if (typeof window.toggleGraduationMainPanel === 'function') {
+      window.toggleGraduationMainPanel = function () {};
+    }
+  }
+
+  function clampInsideDial(el, pad = 28) {
+    const viewport = document.getElementById('dialViewport');
+    if (!viewport || !el) return;
+    const vRect = viewport.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    if (!vRect.width || !vRect.height || !eRect.width || !eRect.height) return;
+
+    const scaleX = vRect.width / (viewport.offsetWidth || vRect.width);
+    const scaleY = vRect.height / (viewport.offsetHeight || vRect.height);
+
+    const minLeft = vRect.left + pad * scaleX;
+    const maxRight = vRect.right - pad * scaleX;
+    const minTop = vRect.top + pad * scaleY;
+    const maxBottom = vRect.bottom - (pad + 12) * scaleY;
+
+    let dx = 0;
+    let dy = 0;
+
+    if (eRect.left < minLeft) {
+      dx = (minLeft - eRect.left) / scaleX;
+    } else if (eRect.right > maxRight) {
+      dx = (maxRight - eRect.right) / scaleX;
+    }
+
+    if (eRect.top < minTop) {
+      dy = (minTop - eRect.top) / scaleY;
+    } else if (eRect.bottom > maxBottom) {
+      dy = (maxBottom - eRect.bottom) / scaleY;
+    }
+
+    const cs = getComputedStyle(el);
+    if (Math.abs(dx) > 0.5) {
+      if (cs.left !== 'auto') {
+        el.style.left = `${(parseFloat(cs.left) || 0) + dx}px`;
+      } else if (cs.right !== 'auto') {
+        el.style.right = `${(parseFloat(cs.right) || 0) - dx}px`;
+      }
+    }
+
+    if (Math.abs(dy) > 0.5) {
+      el.style.top = `${(parseFloat(cs.top) || 0) + dy}px`;
+    }
+  }
+
+  function ensureSubPanelsVisible() {
+    ['backgroundPanel', 'soundPanel', 'saveSharePanel', 'compactWriter'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el || el.hidden) return;
+
+      el.style.setProperty('display', 'block', 'important');
+      el.style.setProperty('position', 'fixed', 'important');
+      el.style.setProperty('width', '240px', 'important');
+      el.style.setProperty('min-width', '220px', 'important');
+      el.style.setProperty('max-width', 'min(320px, calc(100vw - 32px))', 'important');
+      el.style.setProperty('min-height', '140px', 'important');
+      el.style.setProperty('max-height', 'min(420px, calc(100vh - 80px))', 'important');
+      el.style.setProperty('overflow', 'auto', 'important');
+      el.style.setProperty('visibility', 'visible', 'important');
+      el.style.setProperty('opacity', '1', 'important');
+      el.style.setProperty('z-index', '150', 'important');
+
+      const r = el.getBoundingClientRect();
+      const pad = 16;
+      if (r.right > window.innerWidth - pad) {
+        el.style.left = `${Math.max(pad, window.innerWidth - pad - r.width)}px`;
+      }
+      if (r.left < pad) {
+        el.style.left = `${pad}px`;
+      }
+      if (r.bottom > window.innerHeight - pad) {
+        el.style.top = `${Math.max(pad, window.innerHeight - pad - r.height)}px`;
+      }
+      if (r.top < pad) {
+        el.style.top = `${pad}px`;
+      }
+    });
+  }
+
+  function runAll() {
+    purgeGraduationElements();
+    const targets = [
+      document.querySelector('.calendar-window'),
+      document.getElementById('mainMenuBtn'),
+      document.querySelector('.top-controls')
+    ].filter(Boolean);
+    targets.forEach((el) => clampInsideDial(el, 28));
+    ensureSubPanelsVisible();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    runAll();
+    const targets = [
+      document.querySelector('.calendar-window'),
+      document.getElementById('mainMenuBtn'),
+      document.querySelector('.top-controls')
+    ].filter(Boolean);
+
+    targets.forEach((el) => {
+      el.addEventListener('pointerup', () => setTimeout(() => clampInsideDial(el, 28), 20));
+      el.addEventListener('touchend', () => setTimeout(() => clampInsideDial(el, 28), 20));
+    });
+  });
+
+  window.addEventListener('resize', runAll);
+  window.addEventListener('click', () => {
+    setTimeout(() => {
+      purgeGraduationElements();
+      ensureSubPanelsVisible();
+    }, 35);
+  });
+})();
 </script>
 
 
