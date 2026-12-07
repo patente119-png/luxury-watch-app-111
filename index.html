@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.42 핵심 기능 안정화</title>
+  <title>TIME RELAY · V22.46 핵심 기능 안정화</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -2060,9 +2060,9 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.42</span>
+                <span id="relayVersion29">V22.46</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.42">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.46">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
@@ -2119,11 +2119,15 @@ window.addEventListener('DOMContentLoaded', async () => {
 
                   <div id="soundPanel" class="control-panel compact-action-panel" style="left:159px;top:40px" hidden>
                     <button type="button" id="directWritingBtn" class="btn-custom" onclick="event.stopPropagation(); closeSettingsPanels(); openCompactWriter();">✍ 글쓰기</button>
+                    <button type="button" id="speechToggle43" class="btn-custom" aria-pressed="true" onclick="event.stopPropagation(); toggleSpeech43();">음성→글 변환 · ON</button>
                     <button type="button" id="recordBtn" class="btn-custom action-primary" onclick="toggleRecording()">🎙 녹음</button>
+                    <button type="button" id="musicFile44" class="btn-custom" onclick="event.stopPropagation(); document.getElementById('musicInput44').click();">🎵 음악파일 불러오기</button>
+                    <button type="button" id="musicPlay44" class="btn-custom" disabled>▶ 음악 재생</button>
+                    <input type="file" id="musicInput44" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden style="display:none">
                     <button type="button" id="playAudioBtn" class="btn-custom" onclick="playRecordedAudio()">▶ 재생</button>
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.42</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.46</div>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
                     
                     <input type="file" id="voiceFileUpload" accept="audio/*,.mp3,.m4a,.wav,.webm,.ogg" style="display:none">
@@ -3551,10 +3555,13 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.42';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.46';
     let releaseScreenLock=null, screenHealthTimer=null;
     function releaseScreenRecordingLock(){const release=releaseScreenLock;releaseScreenLock=null;release?.();}
     async function acquireScreenRecordingLock(session){
+      // Local file origins can share an ambiguous lock namespace in Chromium.
+      // Keep same-tab state guards; cross-tab locking remains mandatory on HTTPS.
+      if(location.protocol==='file:')return 'local-file';
       if(!navigator.locks?.request)return 'unsupported';
       return new Promise(resolve=>{
         try{
@@ -3589,7 +3596,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     function setScreenRecordState(state,message){screenRecordState=state;screenRecordMessage=message;updateScreenRecordButtonUI();}
     function stopScreenRecordingTracks(){stopScreenHealthCheck();const stream=screenRecordStream;screenRecordStream=null;stream?.getTracks().forEach(t=>{t.onended=null;try{t.stop();}catch(_){}});}
-    function failScreenRecording(err){clearTimeout(screenRecordTimer);screenRecordSession++;const r=screenMediaRecorder;screenMediaRecorder=null;if(r&&r.state!=='inactive'){try{r.stop();}catch(_){}}stopScreenRecordingTracks();releaseScreenRecordingLock();const message=err?.name==='NotAllowedError'?'화면 공유 취소 또는 거부':`녹화 실패: ${err?.name||'Error'} ${err?.message||''}`;setScreenRecordState('idle',message);window.showToast?.(message);console.error('Screen recording:',err);}
+    function failScreenRecording(err){clearTimeout(screenRecordTimer);screenRecordSession++;const r=screenMediaRecorder;screenMediaRecorder=null;if(r&&r.state!=='inactive'){try{r.stop();}catch(_){}}stopScreenRecordingTracks();releaseScreenRecordingLock();const message=err?.name==='NotAllowedError'?'화면 공유 취소 또는 거부':`녹화 실패: ${err?.name||'Error'} ${err?.message||''}`;setScreenRecordState('idle',message+(window.screenRecordingBlob?.size?' · 이전 녹화 보존':''));setPlaybackUI(false);window.showToast?.(message);console.error('Screen recording:',err);}
     function finishScreenRecording(session,recorder,chunks,mimeType){
       if(session!==screenRecordSession||screenMediaRecorder!==recorder)return;
       clearTimeout(screenRecordTimer);stopScreenRecordingTracks();releaseScreenRecordingLock();screenMediaRecorder=null;
@@ -3613,6 +3620,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         if(lockStatus==='cancelled')return;
         if(lockStatus==='unavailable'){setScreenRecordState('idle','탭 간 녹화 잠금 확인 실패 · 다른 TIME RELAY 탭을 닫고 다시 시도해주세요');return;}
         if(lockStatus==='unsupported')window.showToast?.('이 환경은 탭 간 녹화 잠금 미지원 · 한 탭에서만 녹화해주세요');
+        if(lockStatus==='local-file')window.showToast?.('로컬 파일 녹화 · TIME RELAY 한 탭만 사용해주세요');
         const stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true});
         if(session!==screenRecordSession){stream.getTracks().forEach(t=>t.stop());return;}
         screenRecordStream=stream;setScreenRecordState('preparing','화면 공유 허용 · 녹화 준비 중');
@@ -3763,6 +3771,20 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     let currentAudio = null;
     let currentObjectUrl = null;
 
+    let speechEnabled43 = true;
+    try { speechEnabled43 = localStorage.getItem('timeRelaySpeechEnabled43') !== 'off'; } catch (_) {}
+    function syncSpeech43(){
+      const btn=document.getElementById('speechToggle43');
+      if(btn){btn.textContent='음성→글 변환 · '+(speechEnabled43?'ON':'OFF'); btn.setAttribute('aria-pressed',String(speechEnabled43));}
+    }
+    window.toggleSpeech43=function(){
+      if(micActionPending || (mediaRecorder && mediaRecorder.state !== 'inactive') || document.getElementById('recordBtn')?.disabled || screenRecordState !== 'idle' || speechFinishing43){window.showToast?.('녹음 또는 화면녹화를 먼저 종료해주세요');return;}
+      speechEnabled43=!speechEnabled43;
+      try{localStorage.setItem('timeRelaySpeechEnabled43',speechEnabled43?'on':'off');}catch(_){}
+      syncSpeech43();
+    };
+    let speechFinishing43=false;
+    window.addEventListener('DOMContentLoaded',syncSpeech43);
     let liveSpeechRecognition = null;
     let liveSpeechTranscript = '';
     let liveSpeechRecognitionActive = false;
@@ -3791,7 +3813,12 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       const stopBtn=document.getElementById('stopAudioBtn');
       const playBtn=document.getElementById('playAudioBtn');
       if(stopBtn){stopBtn.style.display='block';stopBtn.disabled=!isPlaying;}
-      if(playBtn) playBtn.textContent=isPlaying?'▶ 재생 중':'▶ 재생';
+      if(playBtn){
+        const hasScreen=window.recordedAudioSource==='screen' && !!(window.recordedAudioBlob?.size || window.screenRecordingBlob?.size);
+        const fallbackScreen=!window.recordedAudioBlob?.size && !window.remoteAudioUrl && !!window.screenRecordingBlob?.size;
+        const label=(hasScreen||fallbackScreen)?'▶ 화면녹화 소리':window.recordedAudioSource==='mic'&&window.recordedAudioBlob?.size?'▶ 녹음 재생':'▶ 재생';
+        playBtn.textContent=isPlaying?'▶ 재생 중':label;
+      }
     }
 
     function cleanupCurrentAudio(){
@@ -3869,7 +3896,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
           if(finalText){
             liveSpeechTranscript = [liveSpeechTranscript, finalText].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
           }
-          // V22.42: preview recognized words without changing the audio recorder or saved draft.
+          // V22.46: preview recognized words without changing the audio recorder or saved draft.
           const interim=[];
           for(let i=0;i<event.results.length;i++){
             const r=event.results[i];
@@ -3959,7 +3986,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
 
     let micActionPending=false;
     async function toggleRecording() {
-      if(micActionPending)return;
+      if(micActionPending || speechFinishing43)return;
       if(screenRecordState!=='idle'){window.showToast?.('화면녹화를 먼저 종료해주세요');return;}
       micActionPending=true;
       try { return await toggleRecordingInternal(); } finally { micActionPending=false; }
@@ -3999,6 +4026,8 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         window.remoteVoiceAudioUrl = '';
         audioChunks = [];
 
+        const transcribeThisRecording43 = speechEnabled43;
+        if(transcribeThisRecording43){
         // 재녹음을 시작하는 순간 이전 녹음 자막을 지운다.
         const recordingTextInput=document.getElementById('dialContentInput');
         if(recordingTextInput){
@@ -4006,6 +4035,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
           recordingTextInput.dispatchEvent(new Event('input',{bubbles:true}));
         }
         updateRecordingCaptionOverlay('');
+        }
 
         const recordMode = document.getElementById('recordModeSelect')?.value || 'voice';
 
@@ -4089,6 +4119,9 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
           const kb = Math.max(1, Math.round(blob.size / 1024));
           window.showToast(`✅ 녹음 완료 · ${kb}KB · 재생 버튼으로 확인하세요`);
 
+          if(!transcribeThisRecording43) return;
+          speechFinishing43=true;
+          try {
           const localTranscript = await stopLiveSpeechRecognition();
           if(localTranscript){
             appendTranscribedText(localTranscript);
@@ -4100,10 +4133,11 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
           }else{
             await createCaptionFromRecording(blob);
           }
+          } finally { speechFinishing43=false; }
         };
 
         // 가능하면 브라우저 음성인식을 함께 켜서 글자막 실패를 줄인다.
-        startLiveSpeechRecognition();
+        if(transcribeThisRecording43) startLiveSpeechRecognition();
 
         // timeslice 없이 녹음하여 마지막 파일 헤더/메타데이터 호환성을 높임
         mediaRecorder.start();
@@ -4139,6 +4173,9 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         src = currentObjectUrl;
       } else if (window.remoteAudioUrl) {
         src = window.remoteAudioUrl;
+      } else if (window.screenRecordingBlob?.size) {
+        currentObjectUrl = URL.createObjectURL(window.screenRecordingBlob);
+        src = currentObjectUrl;
       }
 
       if (!src) {
@@ -4609,7 +4646,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       if(panelId==='backgroundPanel') panel.style.removeProperty('max-height');
       const p=panel.getBoundingClientRect();
 
-      // V22.42: background only; use one dial-relative coordinate system.
+      // V22.46: background only; use one dial-relative coordinate system.
       if(panelId==='backgroundPanel'){
         const sx=d.width/(dial.offsetWidth||d.width)||1, sy=d.height/(dial.offsetHeight||d.height)||1;
         const gap=5*sx, pad=14*sx;
@@ -5401,6 +5438,38 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
 
  for(const el of [color,size,weight,font]){el.addEventListener('input',()=>{apply();position();});el.addEventListener('change',()=>{apply();position();});}
  apply();position();if(window.MutationObserver)new MutationObserver(position).observe(overlay,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden']});document.fonts?.ready.then(position);const dateWatch=dial.querySelector('.calendar-window');if(dateWatch&&window.MutationObserver)new MutationObserver(position).observe(dateWatch,{attributes:true,attributeFilter:['style','class']});window.addEventListener('load',position);window.addEventListener('resize',position);if(window.ResizeObserver){const ro=new ResizeObserver(position);ro.observe(dial);dial.querySelectorAll('.brand-logo').forEach(el=>ro.observe(el));}dial.querySelectorAll('img.brand-logo').forEach(el=>{el.addEventListener('load',position);el.addEventListener('error',()=>requestAnimationFrame(position));});
+})();
+</script>
+<style>
+#soundPanel:not([hidden]){scrollbar-width:none!important;overscroll-behavior:contain;}
+#soundPanel::-webkit-scrollbar{display:none!important;}
+#soundPanel > #musicPlay44{white-space:normal;overflow-wrap:anywhere;}
+</style>
+<script>
+(()=>{
+  const input=document.getElementById('musicInput44'), button=document.getElementById('musicPlay44'), picker=document.getElementById('musicFile44');
+  const audio=new Audio(); audio.preload='metadata'; audio.playsInline=true;
+  let url='', name='', generation=0;
+  const toast=t=>window.showToast?.(t);
+  const sync=()=>{button.disabled=!url;button.textContent=audio.paused?'▶ 음악 재생':'■ 음악 중지';button.title=name;button.setAttribute('aria-pressed',String(!audio.paused));};
+  const stop=()=>{generation++;audio.pause();try{audio.currentTime=0;}catch(_){}sync();};
+  const clear=()=>{stop();audio.removeAttribute('src');audio.load();if(url)URL.revokeObjectURL(url);url='';name='';sync();};
+  input.addEventListener('change',()=>{const f=input.files?.[0];input.value='';if(!f)return;
+    if(!/^audio\//i.test(f.type)&&! /\.(mp3|wav|m4a|aac|ogg|flac|opus|webm)$/i.test(f.name)){toast('지원되는 음악 파일을 선택하세요');return;}
+    clear();url=URL.createObjectURL(f);name=f.name;audio.src=url;sync();toast('🎵 음악 선택 완료 · 음악 재생을 누르세요');
+  });
+  button.addEventListener('click',async e=>{e.stopPropagation();if(!url)return;if(!audio.paused){stop();return;}
+    if(screenRecordState==='requesting'||screenRecordState==='stopping'){toast('화면녹화 준비 또는 종료 중입니다');return;}
+    if(micActionPending||(mediaRecorder&&mediaRecorder.state!=='inactive')){toast('음성 녹음을 먼저 종료해주세요');return;}
+    if(screenRecordState==='idle')cleanupCurrentAudio();
+    const token=++generation;try{await audio.play();if(token!==generation)return;sync();toast('🎵 음악 재생 중');}catch(_){if(token!==generation)return;stop();toast('음악 재생 실패 · 지원되는 MP3/WAV 파일을 확인하세요');}
+  });
+  audio.addEventListener('ended',stop);audio.addEventListener('pause',sync);audio.addEventListener('play',sync);
+  audio.addEventListener('error',()=>{if(url){stop();toast('음악 파일을 재생할 수 없습니다');}});
+  // Keep the selected song separate from recordedAudioBlob and stop it before voice/recorded-audio playback.
+  for(const id of ['recordBtn','playAudioBtn'])document.getElementById(id)?.addEventListener('click',stop,true);
+  window.addEventListener('pagehide',clear);
+  sync();
 })();
 </script>
 </body>
