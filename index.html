@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.34 핵심 기능 안정화</title>
+  <title>TIME RELAY · V22.39 핵심 기능 안정화</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -2003,6 +2003,13 @@ window.addEventListener('DOMContentLoaded', async () => {
 #saveSharePanel{display:none!important;pointer-events:none!important;}
 #backgroundPanel:not([hidden]){box-sizing:border-box;position:absolute;display:flex;flex-direction:column;width:166px;min-width:0;max-width:166px;max-height:280px;overflow:auto;}
 #backgroundPanel > .btn-custom,#backgroundPanel > .style-select{flex-shrink:0;min-width:0;white-space:normal;}
+</style><style id="captionStyle36">
+#recordingCaptionOverlay{position:absolute;top:var(--caption-top,66%);bottom:auto;left:50%;transform:translateX(-50%);width:84%;max-height:var(--caption-max-height,20%);box-sizing:border-box;padding:0 5px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--caption-color,#e3d1a5);font-family:var(--caption-font,"Nanum Myeongjo","Noto Serif KR",Batang,serif);font-size:var(--caption-size,16px);font-weight:var(--caption-weight,400);line-height:1.45;text-align:center;white-space:pre-wrap;overflow:auto;display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere;word-break:keep-all;text-shadow:0 1px 4px #000,0 2px 8px #000;}
+#recordingCaptionOverlay[hidden]{display:none!important;}
+#captionStyleControls{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 0;color:#e2e8f0;font-size:11px;}
+#captionStyleControls label{display:flex;flex-direction:column;gap:3px;min-width:0;}
+#captionStyleControls select,#captionStyleControls input{width:100%;min-width:0;box-sizing:border-box;color:#fff;background:#172333;border:1px solid #63758a;border-radius:4px;padding:4px;font-size:12px;}
+#captionStyleControls input[type=color]{height:28px;padding:2px;}
 </style></head>
 <body>
 <div class="viewport-wrapper" id="viewportWrapper">
@@ -2022,6 +2029,12 @@ window.addEventListener('DOMContentLoaded', async () => {
                   <button type="button" onclick="closeCompactWriter()">×</button>
                 </div>
                 <textarea id="dialContentInput" rows="5" placeholder="직접 입력하세요"></textarea>
+                <div id="captionStyleControls" aria-label="글자 스타일">
+<label>글자 색상<input id="captionColor36" type="color" value="#e3d1a5"></label>
+<label>글자 크기<select id="captionSize36"><option value="12">12px</option><option value="14">14px</option><option value="16" selected>16px</option><option value="18">18px</option><option value="20">20px</option><option value="22">22px</option><option value="24">24px</option><option value="28">28px</option></select></label>
+<label>글자 두께<select id="captionWeight36"><option value="400">보통</option><option value="500">중간</option><option value="700">굵게</option></select></label>
+<label>대표 글꼴<select id="captionFont36"><option value="serif">명조체 (기본)</option><option value="sans">고딕체</option><option value="hand">손글씨 계열</option></select></label>
+</div>
                 <div class="narration-length-guide" id="narrationLengthGuide">
                   <strong>낭독 권장</strong> · 30초~1분 · 4~8문장 · 약 150~350자
                   <div id="narrationLengthStats" class="narration-length-stats short"><span>0자</span><span>0문장</span></div>
@@ -2045,9 +2058,9 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.34</span>
+                <span id="relayVersion29">V22.39</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.34">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.39">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
@@ -2103,11 +2116,12 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 
                   <div id="soundPanel" class="control-panel compact-action-panel" style="left:159px;top:40px" hidden>
+                    <button type="button" id="directWritingBtn" class="btn-custom" onclick="event.stopPropagation(); closeSettingsPanels(); openCompactWriter();">✍ 글쓰기</button>
                     <button type="button" id="recordBtn" class="btn-custom action-primary" onclick="toggleRecording()">🎙 녹음</button>
                     <button type="button" id="playAudioBtn" class="btn-custom" onclick="playRecordedAudio()">▶ 재생</button>
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.34</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.39</div>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
                     
                     <input type="file" id="voiceFileUpload" accept="audio/*,.mp3,.m4a,.wav,.webm,.ogg" style="display:none">
@@ -3535,7 +3549,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.34';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.39';
     let releaseScreenLock=null, screenHealthTimer=null;
     function releaseScreenRecordingLock(){const release=releaseScreenLock;releaseScreenLock=null;release?.();}
     async function acquireScreenRecordingLock(session){
@@ -3853,6 +3867,13 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
           if(finalText){
             liveSpeechTranscript = [liveSpeechTranscript, finalText].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
           }
+          // V22.39: preview recognized words without changing the audio recorder or saved draft.
+          const interim=[];
+          for(let i=0;i<event.results.length;i++){
+            const r=event.results[i];
+            if(!r.isFinal) interim.push(String(r?.[0]?.transcript||'').trim());
+          }
+          updateRecordingCaptionOverlay([liveSpeechTranscript,...interim].filter(Boolean).join(' '));
         };
         recog.onerror = (event) => {
           console.warn('SpeechRecognition error:', event?.error || event);
@@ -4586,7 +4607,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       if(panelId==='backgroundPanel') panel.style.removeProperty('max-height');
       const p=panel.getBoundingClientRect();
 
-      // V22.34: background only; use one dial-relative coordinate system.
+      // V22.39: background only; use one dial-relative coordinate system.
       if(panelId==='backgroundPanel'){
         const sx=d.width/(dial.offsetWidth||d.width)||1, sy=d.height/(dial.offsetHeight||d.height)||1;
         const gap=5*sx, pad=14*sx;
@@ -5334,5 +5355,58 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
 })();
 </script>
 
+<script id="captionStyleScript36">
+(()=>{
+ const dial=document.getElementById('dialSunray'), overlay=document.getElementById('recordingCaptionOverlay');
+ const color=document.getElementById('captionColor36'),size=document.getElementById('captionSize36'),weight=document.getElementById('captionWeight36'),font=document.getElementById('captionFont36');
+ const fonts={serif:'"Nanum Myeongjo","Noto Serif KR",Batang,serif',sans:'"Noto Sans KR","Malgun Gothic",sans-serif',hand:'"Nanum Pen Script","궁서",Gungsuh,serif'};
+ const key='timeRelayCaptionStyle36';
+ try{const old=JSON.parse(localStorage.getItem(key)||'{}');if(/^#[0-9a-f]{6}$/i.test(old.color||''))color.value=old.color;for(const [el,val] of [[size,old.size],[weight,old.weight],[font,old.font]])if(Array.from(el.options).some(o=>o.value===val))el.value=val;}catch(_){}
+ function apply(){overlay.style.setProperty('--caption-color',color.value);overlay.style.setProperty('--caption-size',size.value+'px');overlay.style.setProperty('--caption-weight',weight.value);overlay.style.setProperty('--caption-font',fonts[font.value]||fonts.serif);try{localStorage.setItem(key,JSON.stringify({color:color.value,size:size.value,weight:weight.value,font:font.value}));}catch(_){}}
+ // V22.39: anchor captions to visible logo content, not transparent image padding.
+ const logoBounds=new WeakMap();
+ function visibleImageBottom(img){
+   if(!img.complete||!img.naturalWidth||!img.naturalHeight)return null;
+   if(logoBounds.has(img))return logoBounds.get(img);
+   let result=null;
+   try{
+     const canvas=document.createElement('canvas');canvas.width=320;canvas.height=Math.max(1,Math.round(320*img.naturalHeight/img.naturalWidth));
+     const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,canvas.width,canvas.height);
+     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+     for(let y=canvas.height-1;y>=0;y--){let count=0;for(let x=0;x<canvas.width;x++){if(pixels[(y*canvas.width+x)*4+3]>=80)count++;}if(count>=Math.max(2,Math.ceil(canvas.width*.012))){result=(y+1)/canvas.height;break;}}
+   }catch(_){}
+   logoBounds.set(img,result);return result;
+ }
+ function position(){
+   const d=dial.getBoundingClientRect();if(!d.height||!dial.clientHeight)return;
+   const scale=d.height/dial.offsetHeight||1;
+   const logo=Array.from(dial.querySelectorAll('.brand-logo')).find(el=>el.getBoundingClientRect().height>0 && (el.tagName.toLowerCase()!=='img'||(el.complete&&el.naturalWidth)));
+   let top=dial.clientHeight*.63;
+   if(logo){const r=logo.getBoundingClientRect();let bottom=null;
+     if(logo.tagName.toLowerCase()==='svg'){const text=Array.from(logo.querySelectorAll('text')).find(t=>t.textContent.trim()==='Life Reflections');if(text)bottom=text.getBoundingClientRect().bottom;}
+     else {const fraction=visibleImageBottom(logo);if(fraction!==null)bottom=r.top+r.height*fraction;}
+     if(bottom!==null)top=(bottom-d.top)/scale-dial.clientTop+2;
+   }
+   // Anchor the first line to the logo, never to the bottom or the text height.
+   // Reserve the date box's actual height at the bottom, even when it is moved up.
+   const gap=2;
+   const date=dial.querySelector('.calendar-window');
+   let limit=dial.clientHeight-40-gap;
+   if(date){
+     const r=date.getBoundingClientRect();
+     const h=r.height/scale||date.offsetHeight||40;
+     limit=dial.clientHeight-h-gap;
+     const y=(r.top-d.top)/scale-dial.clientTop;
+     // A date box moved into the caption area also limits the visible text.
+     if(y+h>top && y<limit)limit=Math.min(limit,y-gap);
+   }
+   overlay.style.setProperty('--caption-top',Math.max(0,top)+'px');
+   overlay.style.setProperty('--caption-max-height',Math.max(0,limit-top)+'px');
+ }
+
+ for(const el of [color,size,weight,font]){el.addEventListener('input',apply);el.addEventListener('change',apply);}
+ apply();position();const dateWatch=dial.querySelector('.calendar-window');if(dateWatch&&window.MutationObserver)new MutationObserver(position).observe(dateWatch,{attributes:true,attributeFilter:['style','class']});window.addEventListener('load',position);window.addEventListener('resize',position);if(window.ResizeObserver){const ro=new ResizeObserver(position);ro.observe(dial);dial.querySelectorAll('.brand-logo').forEach(el=>ro.observe(el));}dial.querySelectorAll('img.brand-logo').forEach(el=>{el.addEventListener('load',position);el.addEventListener('error',()=>requestAnimationFrame(position));});
+})();
+</script>
 </body>
 </html>
