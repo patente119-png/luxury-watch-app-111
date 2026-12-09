@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.57 핵심 기능 안정화</title>
+  <title>TIME RELAY · V22.58 녹화 중 음성 녹음 개선</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -2060,9 +2060,9 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.57</span>
+                <span id="relayVersion29">V22.58</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.57">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.58">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
@@ -2136,7 +2136,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="mixMic49" class="btn-custom" aria-pressed="false" onclick="toggleMixMic49(event)">🎙 배경음악 + 목소리 · OFF</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.57</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.58</div>
                     <button type="button" id="screenPreview51" class="btn-custom" disabled>▶ 녹화영상 미리보기</button>
                     <button type="button" id="screenSave51" class="btn-custom" disabled>💾 녹화파일 저장</button>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
@@ -3566,15 +3566,28 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.57';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.58';
     let releaseScreenLock=null, screenHealthTimer=null;
     let mixMic49=false, mixMicStream49=null, mixContext49=null, mixOutput49=null;
     // V22.57: screen recording owns only its own audio graph and cloned microphone tracks.
     let sequentialScreen56=false, preserveMusic56=false, screenMix56=null;
+    let screenVoiceUsed58=false;
     function releaseScreenVoice56(){
       const m=screenMix56;if(!m||!m.mic)return;
       try{m.voiceSource?.disconnect();}catch(_){}
-      m.mic.getTracks().forEach(t=>t.stop());m.mic=null;
+      m.mic.getTracks().forEach(t=>t.stop());m.mic=null;m.voiceSource=null;
+    }
+    // Keep the recorder's audio track unchanged; connect only a cloned mic source.
+    function attachScreenVoice58(source){
+      const m=screenMix56;if(!m)return false;
+      const tracks=source?.getAudioTracks().filter(t=>t.readyState==='live')||[];
+      if(!tracks.length)return false;
+      releaseScreenVoice56();
+      try{
+        m.mic=new MediaStream(tracks.map(t=>t.clone()));
+        m.voiceSource=m.ctx.createMediaStreamSource(m.mic);m.voiceSource.connect(m.voice);
+        return true;
+      }catch(err){releaseScreenVoice56();throw err;}
     }
     function cleanupScreenMix56(){
       const m=screenMix56;if(!m)return;
@@ -3584,7 +3597,8 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     function updateScreenMix56(){
       const m=screenMix56;if(!m)return;const levels=voiceLevels53();
-      m.bg.gain.setTargetAtTime(levels.music*(window.relayMusic48?.fadeLevel?.()??1),m.ctx.currentTime,.025);
+      // Tab audio already contains the audible music fade; do not apply it twice.
+      if(!m.tabAudio)m.bg.gain.setTargetAtTime(levels.music*(window.relayMusic48?.fadeLevel?.()??1),m.ctx.currentTime,.025);
       m.voice.gain.setTargetAtTime(levels.voice,m.ctx.currentTime,.025);
     }
     async function captureSequential56(stream,session){
@@ -3595,10 +3609,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       const m=screenMix56={ctx,output:dest.stream,bg,voice,mic:null,music:null,voiceSource:null};
       try{
         bg.connect(limiter);voice.connect(limiter);limiter.connect(dest);
-        if(mediaRecorder?.state==='recording'&&recordingSourceStream?.getAudioTracks().some(t=>t.readyState==='live')){
-          m.mic=new MediaStream(recordingSourceStream.getAudioTracks().filter(t=>t.readyState==='live').map(t=>t.clone()));
-          m.voiceSource=ctx.createMediaStreamSource(m.mic);m.voiceSource.connect(voice);
-        }
+        if(mediaRecorder?.state==='recording')attachScreenVoice58(recordingSourceStream);
         if(window.relayMusic48?.isPlaying()){
           m.music=window.relayMusic48.captureForVoice();
           if(!m.music.getAudioTracks().length)throw new Error('음악 오디오 트랙 없음');
@@ -3607,6 +3618,23 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         const levels=voiceLevels53();bg.gain.value=levels.music*(window.relayMusic48?.fadeLevel?.()??1);voice.gain.value=levels.voice;
         await ctx.resume();if(session!==screenRecordSession)throw new Error('녹화 세션 종료');
         // Do not also mix tab audio: that would duplicate the background music.
+        return new MediaStream([...stream.getVideoTracks(),...dest.stream.getAudioTracks()]);
+      }catch(err){if(screenMix56===m)cleanupScreenMix56();throw err;}
+    }
+    // Screen-first: use the existing tab audio at unity and reserve a stable
+    // destination track for microphone start/stop, even when no tab audio is shared.
+    async function captureScreenFirst58(stream,session){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)throw new Error('오디오 혼합 미지원');
+      const ctx=new AC(),dest=ctx.createMediaStreamDestination();
+      const bg=ctx.createGain(),voice=ctx.createGain();
+      const m=screenMix56={ctx,output:dest.stream,bg,voice,mic:null,music:null,voiceSource:null,tabAudio:true};
+      try{
+        bg.gain.value=1;voice.gain.value=voiceLevels53().voice;
+        bg.connect(dest);voice.connect(dest);
+        const tabTracks=stream.getAudioTracks().filter(t=>t.readyState==='live');
+        if(tabTracks.length){m.tabSource=ctx.createMediaStreamSource(new MediaStream(tabTracks));m.tabSource.connect(bg);}
+        await ctx.resume();if(session!==screenRecordSession||screenMix56!==m)throw new Error('녹화 세션 종료');
         return new MediaStream([...stream.getVideoTracks(),...dest.stream.getAudioTracks()]);
       }catch(err){if(screenMix56===m)cleanupScreenMix56();throw err;}
     }
@@ -3682,7 +3710,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       if(!blob.size){setScreenRecordState('idle','녹화 실패: 영상 데이터 없음');window.showToast?.('녹화된 영상 데이터가 없습니다');return;}
       window.screenRecordingBlob=blob;
       // The independent voice recording remains the primary audio playback item.
-      if(!sequentialScreen56){
+      if(!sequentialScreen56&&!screenVoiceUsed58){
         window.recordedAudioBlob=blob;window.recordedAudioSource='screen';window.remoteAudioUrl='';
         const playBtn=document.getElementById('playAudioBtn');if(playBtn){playBtn.style.display='block';playBtn.textContent='▶ 화면녹화 소리';}
         const controls=document.getElementById('audioPlaybackControls');if(controls)controls.style.display='grid';
@@ -3692,7 +3720,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     async function startScreenRecording(){
       if(screenRecordState!=='idle'||screenMediaRecorder||screenRecordStream)return;
       if(micActionPending || document.getElementById('recordBtn')?.disabled){window.showToast?.('음성 녹음 준비 또는 종료 후 다시 시도해주세요');return;}
-      sequentialScreen56=mediaRecorder?.state==='recording';
+      sequentialScreen56=mediaRecorder?.state==='recording';screenVoiceUsed58=false;
       preserveMusic56=sequentialScreen56||!!window.relayMusic48?.isPlaying();
       if(!sequentialScreen56)cleanupCurrentAudio();
       if(!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder){setScreenRecordState('idle','이 브라우저에서 화면녹화 미지원');return;}
@@ -3709,14 +3737,14 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         if(session!==screenRecordSession){stream.getTracks().forEach(t=>t.stop());return;}
         screenRecordStream=stream;setScreenRecordState('preparing','화면 공유 허용 · 녹화 준비 중');
         if(!stream.getVideoTracks().some(t=>t.readyState==='live'))throw new Error('활성 영상 트랙 없음');
-        const capture=await (sequentialScreen56?captureSequential56(stream,session):mixedCapture49(stream,session));if(session!==screenRecordSession)return;
+        const capture=await (sequentialScreen56?captureSequential56(stream,session):mixMic49?mixedCapture49(stream,session):captureScreenFirst58(stream,session));if(session!==screenRecordSession)return;
         const types=['','video/webm;codecs=vp8,opus','video/webm','video/mp4','video/webm;codecs=vp9,opus'];let lastError;
         for(const mimeType of types){
           if(mimeType&& !MediaRecorder.isTypeSupported(mimeType))continue;
           try{
             const recorder=mimeType?new MediaRecorder(capture,{mimeType}):new MediaRecorder(capture);screenMediaRecorder=recorder;const chunks=[];
             recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
-            recorder.onstart=()=>{if(session!==screenRecordSession||screenMediaRecorder!==recorder||screenRecordState==='stopping')return;clearTimeout(screenRecordTimer);setScreenRecordState('recording','● 실제 녹화 진행 중'+(sequentialScreen56?' · 진행 중인 음성/음악 연동':mixMic49?' · 음악 + 목소리':stream.getAudioTracks().length?' · 소리 포함':' · 소리 트랙 없음'));if(!preserveMusic56)window.relayMusic48?.begin(stream,session);};
+            recorder.onstart=()=>{if(session!==screenRecordSession||screenMediaRecorder!==recorder||screenRecordState==='stopping')return;clearTimeout(screenRecordTimer);setScreenRecordState('recording','● 실제 녹화 진행 중'+(sequentialScreen56?' · 진행 중인 음성/음악 연동':mixMic49?' · 음악 + 목소리':stream.getAudioTracks().length?' · 소리 포함':' · 탭 소리 없음 · 음성 녹음 가능'));if(!preserveMusic56)window.relayMusic48?.begin(stream,session);};
             recorder.onstop=()=>finishScreenRecording(session,recorder,chunks,mimeType);
             recorder.onerror=e=>{if(session===screenRecordSession&&screenMediaRecorder===recorder)failScreenRecording(e.error||new Error('MediaRecorder 오류'));};
             stream.getVideoTracks().forEach(t=>{t.onended=()=>{if(session===screenRecordSession)stopScreenRecording();};});
@@ -4112,8 +4140,9 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
 
     let micActionPending=false;
     async function toggleRecording() {
-      if(micActionPending || speechFinishing43)return;
-      if(screenRecordState!=='idle'&&mediaRecorder?.state!=='recording'){window.showToast?.('화면녹화를 먼저 종료해주세요');return;}
+      if(micActionPending || speechFinishing43 || document.getElementById('recordBtn')?.disabled)return;
+      if(mediaRecorder?.state!=='recording'&&screenRecordState!=='idle'&&
+         !(screenRecordState==='recording'&&(screenMix56||mixMicStream49))){window.showToast?.('화면녹화 준비 또는 종료 후 다시 시도해주세요');return;}
       micActionPending=true;
       try { return await toggleRecordingInternal(); } finally { micActionPending=false; }
     }
@@ -4130,6 +4159,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         closeMixVolume54();
         try { mediaRecorder.requestData?.(); } catch (_) {}
         mediaRecorder.stop();
+        releaseScreenVoice56();
         return;
       }
 
@@ -4270,8 +4300,13 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         // 가능하면 브라우저 음성인식을 함께 켜서 글자막 실패를 줄인다.
         if(transcribeThisRecording43) startLiveSpeechRecognition();
 
+        // Attach raw mic, not its music-mixed output, to avoid duplicating music.
+        // Explicit background+voice ON already has its own continuously active mic.
+        const joinsScreen58=screenRecordState==='recording' &&
+          (screenMix56?attachScreenVoice58(recordingSourceStream):!!mixMicStream49);
         // timeslice 없이 녹음하여 마지막 파일 헤더/메타데이터 호환성을 높임
         mediaRecorder.start();
+        if(joinsScreen58)screenVoiceUsed58=true;
 
         recordBtn.disabled = false;
         recordBtn.classList.add('recording');
@@ -5628,8 +5663,8 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
   audio.addEventListener('error',()=>{if(url){stop();toast('음악 파일을 재생할 수 없습니다');}});
   // Preserve background music during microphone recording; stop only before recorded-audio playback.
   for(const id of ['recordBtn','playAudioBtn'])document.getElementById(id)?.addEventListener('click',e=>{
-    // V22.57: never block stopping an existing microphone recording.
-    if(id==='recordBtn'&&mediaRecorder?.state==='recording')return;
+    // V22.58: microphone controls use their own state guard, not the music lock.
+    if(id==='recordBtn')return;
     if(screenRecordState!=='idle'&&(armed||linked||(mixMic49&&!sequentialScreen56))){e.stopImmediatePropagation();toast('음악 연동 녹화를 먼저 종료해주세요');return;}
     if(id==='playAudioBtn'&&screenRecordState==='idle')stop();
   },true);
