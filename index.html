@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.62 음성 자막 시험</title>
+  <title>TIME RELAY · V22.61 롱폼 16:9 시험</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -2060,9 +2060,9 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.62</span>
+                <span id="relayVersion29">V22.61</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.62">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.61">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
@@ -2138,7 +2138,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="mixMic49" class="btn-custom" aria-pressed="false" onclick="toggleMixMic49(event)">🎙 배경음악 + 목소리 · OFF</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.62</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.61</div>
                     <button type="button" id="screenPreview51" class="btn-custom" disabled>▶ 녹화영상 미리보기</button>
                     <button type="button" id="screenSave51" class="btn-custom" disabled>💾 녹화파일 저장</button>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
@@ -3568,7 +3568,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.62';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.61';
     let releaseScreenLock=null, screenHealthTimer=null;
     let mixMic49=false, mixMicStream49=null, mixContext49=null, mixOutput49=null;
     // V22.57: screen recording owns only its own audio graph and cloned microphone tracks.
@@ -4096,7 +4096,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
             const r=event.results[i];
             if(!r.isFinal) interim.push(String(r?.[0]?.transcript||'').trim());
           }
-          updateRecordingCaptionOverlay([liveSpeechTranscript,...interim].filter(Boolean).join(' '), true);
+          updateRecordingCaptionOverlay([liveSpeechTranscript,...interim].filter(Boolean).join(' '));
         };
         recog.onerror = (event) => {
           console.warn('SpeechRecognition error:', event?.error || event);
@@ -4327,7 +4327,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
           if(localTranscript){
             appendTranscribedText(localTranscript);
             const input=document.getElementById('dialContentInput');
-            updateRecordingCaptionOverlay(input?.value || localTranscript, true);
+            updateRecordingCaptionOverlay(input?.value || localTranscript);
             setSpeechStatus('✓ 녹음 직후 글자막 생성 완료');
             setTimeout(()=>setSpeechStatus(''),1600);
             window.showToast('✅ 녹음 + 글자막 생성 완료 · 화면에 표시됩니다');
@@ -4952,54 +4952,18 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       return btoa(binary);
     }
 
-    // V22.62: video speech captions only. The full transcript stays in the existing writer.
-    let captionSource62 = {text:'', speech:false};
-    function latestCaption62(value, overlay){
-      const css=getComputedStyle(overlay);
-      const width=overlay.offsetWidth || parseFloat(css.width);
-      const line=parseFloat(css.lineHeight)||parseFloat(css.fontSize)*1.25;
-      if(!Number.isFinite(width)||width<=0||!Number.isFinite(line)||line<=0)return value;
-      const probe=document.createElement('div');
-      Object.assign(probe.style,{position:'fixed',left:'-10000px',top:'0',visibility:'hidden',pointerEvents:'none',boxSizing:'border-box',width:width+'px',padding:css.padding,fontFamily:css.fontFamily,fontSize:css.fontSize,fontWeight:css.fontWeight,fontStyle:css.fontStyle,letterSpacing:css.letterSpacing,lineHeight:css.lineHeight,whiteSpace:css.whiteSpace,overflowWrap:css.overflowWrap,wordBreak:css.wordBreak});
-      document.body.appendChild(probe);
-      try{
-        // Select the newest complete words that fit two rendered lines; for an
-        // unusually long single word, fall back to a Unicode code-point suffix.
-        const words=value.split(/\s+/u).filter(Boolean);
-        const fits=t=>{probe.textContent=t;return probe.scrollHeight<=Math.ceil(line*2)+1;};
-        let tail='';
-        for(let i=words.length-1;i>=0;i--){
-          const next=words[i]+(tail?' '+tail:'');
-          if(!fits(next))break;
-          tail=next;
-        }
-        if(!tail){
-          const chars=Array.from(words[words.length-1]||'');
-          for(let i=chars.length-1;i>=0;i--){const next=chars[i]+tail;if(!fits(next))break;tail=next;}
-        }
-        return tail||words[words.length-1]||'';
-      } finally {probe.remove();}
-    }
-    function renderCaption62(){
+    function updateRecordingCaptionOverlay(text){
       const overlay=document.getElementById('recordingCaptionOverlay');
-      if(!overlay)return;
-      const {text:value,speech}=captionSource62;
-      if(!value){overlay.classList.remove('rollingCaption62');overlay.textContent='';overlay.hidden=true;return;}
-      const video=document.body.classList.contains('shorts59')||document.body.classList.contains('longform61');
-      const rolling=speech&&video;
-      overlay.classList.toggle('rollingCaption62',rolling);
+      if(!overlay) return;
+      const value=String(text ?? document.getElementById('dialContentInput')?.value ?? '').trim();
+      if(!value){
+        overlay.textContent='';
+        overlay.hidden=true;
+        return;
+      }
+      overlay.textContent=value;
       overlay.hidden=false;
-      const shown=rolling?latestCaption62(value,overlay):value;
-      if(overlay.textContent!==shown)overlay.textContent=shown;
-      if(rolling)overlay.scrollTop=0;
     }
-    function updateRecordingCaptionOverlay(text, speech=false){
-      captionSource62={text:String(text ?? document.getElementById('dialContentInput')?.value ?? '').trim(),speech:!!speech};
-      renderCaption62();
-    }
-    window.addEventListener('resize',()=>renderCaption62());
-    document.addEventListener('change',e=>{if(e.target?.closest?.('#captionStyleControls'))renderCaption62();});
-    document.fonts?.ready.then(()=>renderCaption62());
     window.updateRecordingCaptionOverlay=updateRecordingCaptionOverlay;
 
     function openRecordingCaptionEditor(){
@@ -5021,7 +4985,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       window.__currentContributionStarted = true;
       input.dispatchEvent(new Event('input',{bubbles:true}));
       input.scrollTop=0;
-      updateRecordingCaptionOverlay(cleaned, true);
+      updateRecordingCaptionOverlay(cleaned);
     }
 
     async function createCaptionFromRecording(blob){
@@ -5037,7 +5001,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         }
 
         const input=document.getElementById('dialContentInput');
-        updateRecordingCaptionOverlay(input?.value || recognized, true);
+        updateRecordingCaptionOverlay(input?.value || recognized);
         window.showToast('✅ 녹음 + 글자막 생성 완료 · 화면에 표시됩니다');
         return true;
 
@@ -5896,9 +5860,5 @@ body.longform61.longformRecording61 .top-controls *,body.longform61.longformReco
  window.syncLongform61=sync;
 })();
 </script>
-<style id="rollingCaptionStyle62">
-body.shorts59 #recordingCaptionOverlay.rollingCaption62{max-height:min(2.5em,32%)!important;overflow:hidden!important;}
-body.longform61 #recordingCaptionOverlay.rollingCaption62{max-height:min(2.5em,var(--caption-max-height,20%))!important;overflow:hidden!important;}
-</style>
 </body>
 </html>
