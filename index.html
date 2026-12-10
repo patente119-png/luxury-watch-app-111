@@ -4151,21 +4151,13 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       if(!isMicEnvironmentAvailable() || !navigator.mediaDevices?.getUserMedia) return false;
 
       const mode=document.getElementById('recordModeSelect')?.value||'voice';
-      const audioConstraints=mode==='music'
-        ? {
-            echoCancellation:false,
-            noiseSuppression:false,
-            autoGainControl:false,
-            channelCount:{ideal:2},
-            sampleRate:{ideal:48000}
-          }
-        : {
-            echoCancellation:true,
-            noiseSuppression:true,
-            autoGainControl:true,
-            channelCount:1,
-            sampleRate:{ideal:48000}
-          };
+      const audioConstraints = {
+  echoCancellation: false,
+  noiseSuppression: false,
+  autoGainControl: false,
+  channelCount: { ideal: 2 },
+  sampleRate: { ideal: 48000 }
+};
 
       try{
         // This call opens the browser's own microphone permission dialog.
@@ -5097,15 +5089,15 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       setSpeakWriteButton(false,true);
 
       try{
-        speechWriteStream=await navigator.mediaDevices.getUserMedia({
-          audio:{
-            echoCancellation:true,
-            noiseSuppression:true,
-            autoGainControl:true,
-            channelCount:1,
-            sampleRate:{ideal:48000}
-          }
-        });
+        speechWriteStream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+        channelCount: { ideal: 2 },
+        sampleRate: { ideal: 48000 }
+      }
+    });
 
         speechWriteChunks=[];
 
