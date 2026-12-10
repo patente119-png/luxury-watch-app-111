@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.59 쇼츠 9:16 시험</title>
+  <title>TIME RELAY · V22.61 롱폼 16:9 시험</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
     window.backgroundRotationTimer = null;
     window.backgroundRotationIndex = 0;
     window.backgroundRotationSeconds = 15;
-    window.photoFitMode = 'cover';
+    window.photoFitMode = 'contain';
     window.customBackgroundType = '';
     window.remoteBackgroundUrl = '';
     window.remoteBackgroundType = '';
@@ -692,11 +692,9 @@ window.addEventListener('DOMContentLoaded', async () => {
       pointer-events: none;
       background: radial-gradient(circle at 50% 45%, rgba(16, 48, 108, 0.35) 0%, rgba(7, 22, 56, 0.55) 70%, rgba(3, 11, 28, 0.68) 100%);
 }
-    .background-layer.default-space-active .bg-media-element {
-  filter: brightness(1.08) contrast(1.24) saturate(1.2) !important;
-}
-.bg-media-element {
-  filter: brightness(0.58) contrast(1.12) saturate(1.05) !important;
+    .background-layer.default-space-active .bg-media-element,
+    .bg-media-element {
+      filter: brightness(1.08) contrast(1.24) saturate(1.2) !important;
 }
 
     .background-layer::after {
@@ -713,17 +711,12 @@ window.addEventListener('DOMContentLoaded', async () => {
       transition:opacity 1.2s ease, transform 1.2s ease, filter .5s ease;
       will-change:opacity,transform; backface-visibility:hidden; -webkit-backface-visibility:hidden;
     }
-    #backgroundLayer img,
-#backgroundLayer video,
-.bg-media-element,
-.bg-media-element.photo-fit-contain,
-.bg-media-element.photo-fit-cover {
-  object-fit: cover !important;
-  width: 100% !important;
-  height: 100% !important;
-  top: 0 !important;
-  left: 0 !important;
-}
+    .bg-media-element.photo-fit-contain{
+      object-fit:contain;
+    }
+    .bg-media-element.photo-fit-cover{
+      object-fit:cover;
+    }
     .background-layer.photo-contain-active{
       background:
         radial-gradient(circle at 17% 22%, rgba(240,247,255,.34) 0 1px, transparent 1.6px),
@@ -2067,15 +2060,16 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.59</span>
+                <span id="relayVersion29">V22.61</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.59">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.61">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('soundPanel', event)">쓰기</button>
                     <button type="button" class="btn-custom" onclick="resetUIPositions(); event.stopPropagation();">↺ 위치 복원</button>
                     <button type="button" class="btn-custom" id="shortsToggle59" onclick="toggleShorts59(event)">▯ 쇼츠 9:16</button>
+                    <button type="button" class="btn-custom" id="longformToggle61" onclick="toggleLongform61(event)">▭ 롱폼 16:9</button>
                   </div>
 
                   <div id="backgroundPanel" class="control-panel compact-action-panel" style="left:159px;top:0" hidden>
@@ -2144,7 +2138,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="mixMic49" class="btn-custom" aria-pressed="false" onclick="toggleMixMic49(event)">🎙 배경음악 + 목소리 · OFF</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.59</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.61</div>
                     <button type="button" id="screenPreview51" class="btn-custom" disabled>▶ 녹화영상 미리보기</button>
                     <button type="button" id="screenSave51" class="btn-custom" disabled>💾 녹화파일 저장</button>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
@@ -3574,7 +3568,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.59';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.61';
     let releaseScreenLock=null, screenHealthTimer=null;
     let mixMic49=false, mixMicStream49=null, mixContext49=null, mixOutput49=null;
     // V22.57: screen recording owns only its own audio graph and cloned microphone tracks.
@@ -3708,16 +3702,17 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       const mixBtn=document.getElementById('mixMic49');if(mixBtn){mixBtn.disabled=screenRecordState!=='idle';mixBtn.textContent='🎙 배경음악 + 목소리 · '+(mixMic49?'ON':'OFF');mixBtn.setAttribute('aria-pressed',String(mixMic49));}
       const status=document.getElementById('screenRecordDiagnostic');if(status)status.textContent=screenRecordMessage;
     }
-    function setScreenRecordState(state,message){screenRecordState=state;screenRecordMessage=message;updateScreenRecordButtonUI();window.syncShorts59?.();}
+    function setScreenRecordState(state,message){screenRecordState=state;screenRecordMessage=message;updateScreenRecordButtonUI();window.syncShorts59?.();window.syncLongform61?.();}
     let shortsCapture59=null;
     function cleanupShortsCapture59(){
       const c=shortsCapture59;shortsCapture59=null;if(!c)return;
       clearInterval(c.timer);c.output?.getTracks().forEach(t=>t.stop());
       try{c.video.pause();c.video.srcObject=null;c.video.remove();}catch(_){}
     }
-    async function makeShortsCapture59(capture,raw,session){
+    async function makeShortsCapture59(capture,raw,session,longform=false){
+      const outW=longform?1920:1080,outH=longform?1080:1920,label=longform?'롱폼':'쇼츠';
       const source=raw.getVideoTracks()[0];
-      if(source.getSettings().displaySurface!=='browser'||!window.CropTarget?.fromElement||typeof source.cropTo!=='function')throw new Error('쇼츠는 Chrome/Edge의 현재 탭 공유 및 영역 녹화가 필요합니다');
+      if(source.getSettings().displaySurface!=='browser'||!window.CropTarget?.fromElement||typeof source.cropTo!=='function')throw new Error(label+'는 Chrome/Edge의 현재 탭 공유 및 영역 녹화가 필요합니다');
       const target=await CropTarget.fromElement(document.getElementById('dialViewport'));
       await source.cropTo(target);
       if(session!==screenRecordSession)throw new Error('녹화 세션 종료');
@@ -3725,20 +3720,20 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       video.srcObject=new MediaStream([source]);
       const c=shortsCapture59={video,output:null,timer:null};
       try{
-        await Promise.race([video.play(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('쇼츠 영상 준비 시간 초과')),8000))]);
+        await Promise.race([video.play(),new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' 영상 준비 시간 초과')),8000))]);
         if(session!==screenRecordSession||shortsCapture59!==c)throw new Error('녹화 세션 종료');
-        if(!video.videoWidth||!video.videoHeight)throw new Error('쇼츠 영상 크기 확인 실패');
-        const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+        if(!video.videoWidth||!video.videoHeight)throw new Error(label+' 영상 크기 확인 실패');
+        const canvas=document.createElement('canvas');canvas.width=outW;canvas.height=outH;
         const ctx=canvas.getContext('2d',{alpha:false});
-        if(!ctx||!canvas.captureStream)throw new Error('쇼츠 캔버스 녹화 미지원');
+        if(!ctx||!canvas.captureStream)throw new Error(label+' 캔버스 녹화 미지원');
         const draw=()=>{
           if(video.readyState<2||!video.videoWidth||!video.videoHeight)return;
           // Preserve the 9:16 frame: tolerate pixel rounding without stretching content.
-          const w=video.videoWidth,h=video.videoHeight,scale=Math.min(1080/w,1920/h),dw=w*scale,dh=h*scale;
-          ctx.fillStyle='#020617';ctx.fillRect(0,0,1080,1920);ctx.drawImage(video,(1080-dw)/2,(1920-dh)/2,dw,dh);
+          const w=video.videoWidth,h=video.videoHeight,scale=Math.min(outW/w,outH/h),dw=w*scale,dh=h*scale;
+          ctx.fillStyle='#020617';ctx.fillRect(0,0,outW,outH);ctx.drawImage(video,(outW-dw)/2,(outH-dh)/2,dw,dh);
         };
         draw();c.output=canvas.captureStream(30);c.timer=setInterval(draw,1000/30);
-        const track=c.output.getVideoTracks()[0];if(!track)throw new Error('쇼츠 영상 트랙 없음');
+        const track=c.output.getVideoTracks()[0];if(!track)throw new Error(label+' 영상 트랙 없음');
         return new MediaStream([track,...capture.getAudioTracks()]);
       }catch(err){if(shortsCapture59===c)cleanupShortsCapture59();throw err;}
     }
@@ -3762,7 +3757,8 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       if(screenRecordState!=='idle'||screenMediaRecorder||screenRecordStream)return;
       if(micActionPending || document.getElementById('recordBtn')?.disabled){window.showToast?.('음성 녹음 준비 또는 종료 후 다시 시도해주세요');return;}
       const shortsMode59=document.body.classList.contains('shorts59');
-      if(shortsMode59&&!window.CropTarget?.fromElement){setScreenRecordState('idle','쇼츠 영역 녹화 미지원 · 데스크톱 Chrome/Edge에서 현재 탭을 공유해주세요');return;}
+      const longformMode61=document.body.classList.contains('longform61');
+      if((shortsMode59||longformMode61)&&!window.CropTarget?.fromElement){setScreenRecordState('idle',(longformMode61?'롱폼':'쇼츠')+' 영역 녹화 미지원 · 데스크톱 Chrome/Edge에서 현재 탭을 공유해주세요');return;}
       sequentialScreen56=mediaRecorder?.state==='recording';screenVoiceUsed58=false;
       preserveMusic56=sequentialScreen56||!!window.relayMusic48?.isPlaying();
       if(!sequentialScreen56)cleanupCurrentAudio();
@@ -3781,7 +3777,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
         screenRecordStream=stream;setScreenRecordState('preparing','화면 공유 허용 · 녹화 준비 중');
         if(!stream.getVideoTracks().some(t=>t.readyState==='live'))throw new Error('활성 영상 트랙 없음');
         let capture=await (sequentialScreen56?captureSequential56(stream,session):mixMic49?mixedCapture49(stream,session):captureScreenFirst58(stream,session));if(session!==screenRecordSession)return;
-        if(shortsMode59)capture=await makeShortsCapture59(capture,stream,session);if(session!==screenRecordSession)return;
+        if(shortsMode59||longformMode61)capture=await makeShortsCapture59(capture,stream,session,longformMode61);if(session!==screenRecordSession)return;
         const types=['','video/webm;codecs=vp8,opus','video/webm','video/mp4','video/webm;codecs=vp9,opus'];let lastError;
         for(const mimeType of types){
           if(mimeType&& !MediaRecorder.isTypeSupported(mimeType))continue;
@@ -4151,13 +4147,21 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       if(!isMicEnvironmentAvailable() || !navigator.mediaDevices?.getUserMedia) return false;
 
       const mode=document.getElementById('recordModeSelect')?.value||'voice';
-      const audioConstraints = {
-  echoCancellation: false,
-  noiseSuppression: false,
-  autoGainControl: false,
-  channelCount: { ideal: 2 },
-  sampleRate: { ideal: 48000 }
-};
+      const audioConstraints=mode==='music'
+        ? {
+            echoCancellation:false,
+            noiseSuppression:false,
+            autoGainControl:false,
+            channelCount:{ideal:2},
+            sampleRate:{ideal:48000}
+          }
+        : {
+            echoCancellation:true,
+            noiseSuppression:true,
+            autoGainControl:true,
+            channelCount:1,
+            sampleRate:{ideal:48000}
+          };
 
       try{
         // This call opens the browser's own microphone permission dialog.
@@ -5089,15 +5093,15 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       setSpeakWriteButton(false,true);
 
       try{
-        speechWriteStream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-        channelCount: { ideal: 2 },
-        sampleRate: { ideal: 48000 }
-      }
-    });
+        speechWriteStream=await navigator.mediaDevices.getUserMedia({
+          audio:{
+            echoCancellation:true,
+            noiseSuppression:true,
+            autoGainControl:true,
+            channelCount:1,
+            sampleRate:{ideal:48000}
+          }
+        });
 
         speechWriteChunks=[];
 
@@ -5778,7 +5782,8 @@ body.shorts59.shortsRecording59 .top-controls,body.shorts59.shortsRecording59 #c
  function fit(){document.body.style.setProperty('--shorts-scale59',String(Math.max(.1,Math.min((innerWidth-16)/360,(innerHeight-106)/640))));}
  window.toggleShorts59=e=>{
    e?.stopPropagation();if(screenRecordState!=='idle'){window.showToast?.('녹화 종료 후 화면을 전환하세요');return;}
-   closeSettingsPanels();const enabled=document.body.classList.toggle('shorts59');bar.hidden=!enabled;
+   if(document.body.classList.contains('longform61'))window.toggleLongform61();
+    closeSettingsPanels();const enabled=document.body.classList.toggle('shorts59');bar.hidden=!enabled;
    document.getElementById('shortsToggle59').textContent=enabled?'↺ 기본화면':'▯ 쇼츠 9:16';fit();sync();resizeWatch();
    window.dispatchEvent(new Event('resize'));
  };
@@ -5787,6 +5792,72 @@ body.shorts59.shortsRecording59 .top-controls,body.shorts59.shortsRecording59 #c
  for(const id of ['screenRecordDiagnostic','recordBtn','screenPreview51','screenSave51'])obs.observe(document.getElementById(id),{attributes:true,childList:true,characterData:true,subtree:true});
  // Expose synchronous state update during screen capture preparation.
  window.syncShorts59=sync;
+})();
+</script>
+
+<style id="longformStyle61">
+/* Longform layout is scoped; no changes to ordinary and Shorts styles. */
+body.longform61 .viewport-wrapper{height:calc(100dvh - var(--longform-bar61,94px))!important;}
+body.longform61 #scalerElement{width:640px!important;height:360px!important;transform:scale(var(--longform-scale61,1))!important;}
+body.longform61 .watch-container,body.longform61 .watch-case-row{width:640px!important;height:360px!important;margin:0!important;}
+body.longform61 .strap-top,body.longform61 .strap-bottom{display:none!important;}
+body.longform61 .titanium-frame{width:640px!important;height:360px!important;padding:0!important;border:0!important;border-radius:0!important;background:#020617!important;box-shadow:none!important;}
+body.longform61 .titanium-frame::after{display:none!important;}
+body.longform61 #dialViewport,body.longform61 .glass-reflection{border-radius:0!important;box-shadow:none!important;}
+body.longform61 .brand-logo{top:32%!important;width:68%;max-width:340px;}
+body.longform61 #recordingCaptionOverlay{top:var(--caption-top,66%)!important;max-height:var(--caption-max-height,20%)!important;width:82%!important;overflow-wrap:anywhere;}
+body.longform61.longformRecording61 .top-controls,body.longform61.longformRecording61 #compactWriter,body.longform61.longformRecording61 #watchToast,body.longform61.longformRecording61 #bottomStatusCluster,body.longform61.longformRecording61 #relayVersion29,body.longform61.longformRecording61 #writingPromptBar{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+body.longform61.longformRecording61 .top-controls *,body.longform61.longformRecording61 #bottomStatusCluster *{visibility:hidden!important;pointer-events:none!important;}
+#longformBar61[hidden]{display:none!important;}
+#longformBar61{position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:5px;padding:8px 10px;height:94px;background:#101827;border-top:1px solid #475569;font:12px 'Noto Sans KR',sans-serif;overflow:auto;}
+#longformBar61 button{width:auto;min-width:68px;min-height:28px;font-size:11px;white-space:normal;}
+#longformStatus61{flex-basis:100%;text-align:center;color:#fcd34d;line-height:1.2;font-size:11px;}
+@media(max-width:600px){#longformBar61{height:124px;}}
+</style>
+<div id="longformBar61" hidden aria-label="롱폼 녹화 조작">
+  <div id="longformStatus61" role="status" aria-live="polite">롱폼 · 1920 × 1080 목표 · 현재 탭 공유</div>
+  <button type="button" id="longformRecord61" class="btn-custom">🎥 롱폼 녹화</button>
+  <button type="button" id="longformVoice61" class="btn-custom">🎙 녹음</button>
+  <button type="button" id="longformPreview61" class="btn-custom">▶ 미리보기</button>
+  <button type="button" id="longformSave61" class="btn-custom">💾 저장</button>
+  <button type="button" id="longformBack61" class="btn-custom">↺ 기본화면</button>
+</div>
+<script>
+(()=>{
+ const bar=document.getElementById('longformBar61');
+ const pairs=[['longformVoice61','recordBtn'],['longformPreview61','screenPreview51'],['longformSave61','screenSave51']];
+ function sync(){
+   if(bar.hidden)return;
+   const active=screenRecordState!=='idle';
+   document.body.classList.toggle('longformRecording61',active);
+   const record=document.getElementById('longformRecord61');
+   record.disabled=['requesting','stopping','preparing'].includes(screenRecordState);
+   record.textContent=active?(screenRecordState==='recording'?'■ 녹화 중지':'녹화 준비/저장 중…'):'🎥 롱폼 녹화';
+   record.classList.toggle('recording',screenRecordState==='recording');
+   document.getElementById('longformBack61').disabled=active;
+   for(const [a,b] of pairs){const x=document.getElementById(a),y=document.getElementById(b);x.disabled=y.disabled||(active&&a!=='longformVoice61');if(a==='longformVoice61'){x.textContent=y.textContent;x.classList.toggle('recording',y.classList.contains('recording'));}}
+   document.getElementById('longformStatus61').textContent='롱폼 16:9 · 1920×1080 · '+screenRecordMessage;
+ }
+ for(const [a,b] of pairs)document.getElementById(a).addEventListener('click',()=>document.getElementById(b).click());
+ document.getElementById('longformRecord61').addEventListener('click',()=>window.toggleScreenRecording());
+ document.getElementById('longformBack61').addEventListener('click',()=>window.toggleLongform61());
+ function fit(){
+   if(bar.hidden)return;
+   const h=bar.getBoundingClientRect().height||94;
+   document.body.style.setProperty('--longform-bar61',h+'px');
+   document.body.style.setProperty('--longform-scale61',String(Math.max(.05,Math.min((innerWidth-16)/640,(innerHeight-h-12)/360))));
+ }
+ window.toggleLongform61=e=>{
+   e?.stopPropagation();if(screenRecordState!=='idle'){window.showToast?.('녹화 종료 후 화면을 전환하세요');return;}
+   if(document.body.classList.contains('shorts59'))window.toggleShorts59();
+   closeSettingsPanels();const enabled=document.body.classList.toggle('longform61');bar.hidden=!enabled;
+   document.getElementById('longformToggle61').textContent=enabled?'↺ 기본화면':'▭ 롱폼 16:9';
+   document.body.classList.remove('longformRecording61');fit();sync();resizeWatch();window.dispatchEvent(new Event('resize'));
+ };
+ window.addEventListener('resize',fit);
+ const obs=new MutationObserver(sync);
+ for(const id of ['screenRecordDiagnostic','recordBtn','screenPreview51','screenSave51'])obs.observe(document.getElementById(id),{attributes:true,childList:true,characterData:true,subtree:true});
+ window.syncLongform61=sync;
 })();
 </script>
 </body>
