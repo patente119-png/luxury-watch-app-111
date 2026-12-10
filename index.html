@@ -46,7 +46,7 @@
     window.backgroundRotationTimer = null;
     window.backgroundRotationIndex = 0;
     window.backgroundRotationSeconds = 15;
-    window.photoFitMode = 'contain';
+    window.photoFitMode = 'cover';
     window.customBackgroundType = '';
     window.remoteBackgroundUrl = '';
     window.remoteBackgroundType = '';
@@ -692,9 +692,11 @@ window.addEventListener('DOMContentLoaded', async () => {
       pointer-events: none;
       background: radial-gradient(circle at 50% 45%, rgba(16, 48, 108, 0.35) 0%, rgba(7, 22, 56, 0.55) 70%, rgba(3, 11, 28, 0.68) 100%);
 }
-    .background-layer.default-space-active .bg-media-element,
-    .bg-media-element {
-      filter: brightness(1.08) contrast(1.24) saturate(1.2) !important;
+    .background-layer.default-space-active .bg-media-element {
+  filter: brightness(1.08) contrast(1.24) saturate(1.2) !important;
+}
+.bg-media-element {
+  filter: brightness(0.58) contrast(1.12) saturate(1.05) !important;
 }
 
     .background-layer::after {
