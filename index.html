@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.64 음성 시작 동기화 시험</title>
+  <title>TIME RELAY · V22.65 페이드 선택 시험</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -2060,9 +2060,9 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.64</span>
+                <span id="relayVersion29">V22.65</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.64">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.65">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
@@ -2125,6 +2125,14 @@ window.addEventListener('DOMContentLoaded', async () => {
                     <button type="button" id="recordBtn" class="btn-custom action-primary" onclick="toggleRecording()">🎙 녹음</button>
                     <button type="button" id="musicFile44" class="btn-custom" onclick="event.stopPropagation(); document.getElementById('musicInput44').click();">🎵 음악파일 불러오기</button>
                     <button type="button" id="musicPlay44" class="btn-custom" disabled>▶ 음악 재생</button>
+                    <details id="fadeOptions65" class="mini-advanced" style="color:#e0f2fe;border:1px solid #64748b;border-radius:4px;padding:3px" onclick="event.stopPropagation()">
+                      <summary style="color:#e0f2fe">페이드 설정</summary>
+                      <label for="fadeIn65" style="display:block;font-size:10px">페이드인</label>
+                      <select id="fadeIn65" class="style-select" style="width:100%;font-size:10px" aria-label="페이드인"><option value="auto" selected>자동</option><option value="on">적용 · 2초</option><option value="off">해제 · 0초</option></select>
+                      <label for="fadeOut65" style="display:block;font-size:10px">페이드아웃</label>
+                      <select id="fadeOut65" class="style-select" style="width:100%;font-size:10px" aria-label="페이드아웃"><option value="auto" selected>자동</option><option value="on">적용 · 3초</option><option value="off">해제 · 0초</option></select>
+                      <div id="fadeStatus65" style="font-size:9px;line-height:1.4;color:#cbd5e1;overflow-wrap:anywhere" role="status">자동: 음악 2/3초 · 동기화 낭독 0/0초</div>
+                    </details>
                     <details id="mixVolume53" class="mini-advanced" style="color:#e0f2fe;border:1px solid #64748b;border-radius:4px;padding:3px" onclick="event.stopPropagation()">
                       <summary style="color:#e0f2fe" onclick="event.preventDefault();event.stopPropagation();this.parentElement.open=!this.parentElement.open;">혼합 녹음 음량</summary>
                       <label for="musicLevel53" style="display:block;font-size:10px">배경음악 <output id="musicValue53">25%</output></label>
@@ -2138,7 +2146,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="mixMic49" class="btn-custom" aria-pressed="false" onclick="toggleMixMic49(event)">🎙 배경음악 + 목소리 · OFF</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.64</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.65</div>
                     <button type="button" id="screenPreview51" class="btn-custom" disabled>▶ 녹화영상 미리보기</button>
                     <button type="button" id="screenSave51" class="btn-custom" disabled>💾 녹화파일 저장</button>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
@@ -3568,7 +3576,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.64';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.65';
     let releaseScreenLock=null, screenHealthTimer=null;
     let mixMic49=false, mixMicStream49=null, mixContext49=null, mixOutput49=null;
     // V22.57: screen recording owns only its own audio graph and cloned microphone tracks.
@@ -5734,9 +5742,12 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
   let armed=false, linked=false;
   // V22.64: gate selected-file autoplay only for screen-first live captions.
   let pending64=null, attempt64=false, micReady64=false, speechReady64=false, countdown64=null, deadline64=null;
-  let skipFadeIn64=false;
+  const fadeIn65=document.getElementById('fadeIn65'),fadeOut65=document.getElementById('fadeOut65'),fadeStatus65=document.getElementById('fadeStatus65');
+  // V22.65: resolve each option once per playback; auto preserves ordinary music and protects narration.
+  const fadeDuration65=(mode,narration,seconds)=>mode==='off'||(mode==='auto'&&narration)?0:seconds;
+  let activeFadeIn65=2,activeFadeOut65=3;
   const clearTimers64=()=>{clearInterval(countdown64);clearTimeout(deadline64);countdown64=deadline64=null;};
-  const status64=message=>{if(screenRecordState==='recording')setScreenRecordState('recording',message+' · V22.64');};
+  const status64=message=>{if(screenRecordState==='recording')setScreenRecordState('recording',message+' · V22.65');};
   const valid64=p=>!!p&&p===pending64&&p.session===screenRecordSession&&screenRecordState==='recording'&&screenMediaRecorder?.state==='recording'&&p.stream.getAudioTracks().some(t=>t.readyState==='live');
   const ready64=p=>valid64(p)&&attempt64&&micReady64&&speechReady64&&mediaRecorder?.state==='recording'&&liveSpeechRecognitionActive;
   const cancelGate64=()=>{clearTimers64();pending64=null;attempt64=false;micReady64=speechReady64=false;};
@@ -5759,13 +5770,18 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     if(audio.paused||audio.ended)return;
     const now=performance.now();
     const remaining=Number.isFinite(audio.duration)?Math.max(0,(audio.duration-audio.currentTime)/(audio.playbackRate||1)):Infinity;
-    const natural=Math.min(1,remaining/3);
-    if(manualFade){const progress=Math.min(1,(now-manualFade.start)/3000);applyFade(Math.min(natural,manualFade.level*(1-progress)));if(progress>=1)stop();}
-    else applyFade(Math.min(1,skipFadeIn64?1:(now-fadeStart)/2000,natural));
+    const natural=activeFadeOut65>0?Math.min(1,remaining/activeFadeOut65):1;
+    if(manualFade){const progress=activeFadeOut65>0?Math.min(1,(now-manualFade.start)/(activeFadeOut65*1000)):1;applyFade(Math.min(natural,manualFade.level*(1-progress)));if(progress>=1)stop();}
+    else applyFade(Math.min(1,activeFadeIn65>0?(now-fadeStart)/(activeFadeIn65*1000):1,natural));
   };
-  const startFade=(immediate=false)=>{cancelFade();skipFadeIn64=immediate;fadeStart=performance.now();applyFade(immediate?1:0);fadeTimer=setInterval(tickFade,30);};
-  const fadeStop=()=>{closeMixVolume54();if(manualFade)return;manualFade={start:performance.now(),level:fade};if(fadeTimer===null)fadeTimer=setInterval(tickFade,30);};
-  const sync=()=>{button.disabled=!url||armed||(linked&&audio.paused);picker.disabled=armed||linked;button.textContent=audio.paused?'▶ 음악 재생':'■ 음악 중지';button.title=name;button.setAttribute('aria-pressed',String(!audio.paused));};
+  const startFade=(narration=false)=>{cancelFade();activeFadeIn65=fadeDuration65(fadeIn65.value,narration,2);activeFadeOut65=fadeDuration65(fadeOut65.value,narration,3);fadeStart=performance.now();applyFade(activeFadeIn65?0:1);fadeTimer=setInterval(tickFade,30);};
+  const fadeStop=()=>{closeMixVolume54();if(manualFade)return;if(!activeFadeOut65){stop();return;}manualFade={start:performance.now(),level:fade};if(fadeTimer===null)fadeTimer=setInterval(tickFade,30);};
+  const sync=()=>{button.disabled=!url||armed||(linked&&audio.paused);picker.disabled=armed||linked;button.textContent=audio.paused?'▶ 음악 재생':'■ 음악 중지';button.title=name;button.setAttribute('aria-pressed',String(!audio.paused));
+    const locked=armed||linked||!audio.paused;fadeIn65.disabled=fadeOut65.disabled=locked;
+    const describe=n=>fadeDuration65(fadeIn65.value,n,2)+'/'+fadeDuration65(fadeOut65.value,n,3)+'초';
+    fadeStatus65.textContent=!audio.paused?'재생 중: '+activeFadeIn65+'/'+activeFadeOut65+'초':(armed?'재생 대기 · 설정 잠금':'음악 '+describe(false)+' · 동기화 낭독 '+describe(true));
+  };
+  fadeIn65.addEventListener('change',sync);fadeOut65.addEventListener('change',sync);
   const stop=()=>{closeMixVolume54();generation++;cancelFade();audio.pause();try{audio.currentTime=0;}catch(_){}applyFade(0);sync();};
   const playLinked64=async(session,narration=false)=>{
     armed=false;linked=true;const token=++generation;sync();
