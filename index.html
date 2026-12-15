@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.73 TIME EXPRESS 시험</title>
+  <title>TIME RELAY · V22.73-R2 TIME EXPRESS 시험</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -2066,9 +2066,9 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.73</span>
+                <span id="relayVersion29">V22.73-R2</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.73">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.73-R2">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
@@ -2153,7 +2153,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="mixMic49" class="btn-custom" aria-pressed="false" onclick="toggleMixMic49(event)">🎙 배경음악 + 목소리 · OFF</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.73</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.73-R2</div>
                     <button type="button" id="screenPreview51" class="btn-custom" disabled>▶ 녹화영상 미리보기</button>
                     <button type="button" id="screenSave51" class="btn-custom" disabled>💾 녹화파일 저장</button>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
@@ -3583,7 +3583,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.73';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.73-R2';
     let releaseScreenLock=null, screenHealthTimer=null;
     let mixMic49=false, mixMicStream49=null, mixContext49=null, mixOutput49=null;
     // V22.57: screen recording owns only its own audio graph and cloned microphone tracks.
@@ -4719,7 +4719,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       widget.style.visibility='visible';
       widget.style.opacity='1';
 
-      // V22.73: a temporary resize or subpixel edge overflow must not reset the date to the top.
+      // V22.73-R2: a temporary resize or subpixel edge overflow must not reset the date to the top.
       const b=getSafeBounds(widget);
       if(!(b.width>0 && b.height>0 && b.w>0 && b.h>0)) return;
       if(forceDefault){
@@ -5752,7 +5752,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
   const fadeDuration65=(mode,narration,seconds)=>mode==='off'||(mode==='auto'&&narration)?0:seconds;
   let activeFadeIn65=2,activeFadeOut65=3;
   const clearTimers64=()=>{clearInterval(countdown64);clearTimeout(deadline64);countdown64=deadline64=null;};
-  const status64=message=>{if(screenRecordState==='recording')setScreenRecordState('recording',message+' · V22.73');};
+  const status64=message=>{if(screenRecordState==='recording')setScreenRecordState('recording',message+' · V22.73-R2');};
   const valid64=p=>!!p&&p===pending64&&p.session===screenRecordSession&&screenRecordState==='recording'&&screenMediaRecorder?.state==='recording'&&p.stream.getAudioTracks().some(t=>t.readyState==='live');
   const ready64=p=>valid64(p)&&attempt64&&micReady64&&speechReady64&&mediaRecorder?.state==='recording'&&liveSpeechRecognitionActive;
   const cancelGate64=()=>{clearTimers64();pending64=null;attempt64=false;micReady64=speechReady64=false;};
@@ -6000,20 +6000,22 @@ body.longform61 #recordingCaptionOverlay.rollingCaption62{max-height:min(2.5em,v
  const defs=make('defs',{},svg),grad=make('linearGradient',{id:'teMetal',x1:'0',y1:'0',x2:'0',y2:'1'},defs);
  for(const [offset,color] of [['0%','#89919a'],['35%','#303842'],['100%','#10151b']])make('stop',{offset,'stop-color':color},grad);
  const halo=make('radialGradient',{id:'teLamp'},defs);for(const [offset,color,opacity] of [['0%','#fff7c1',1],['35%','#ffcd62',.5],['100%','#ffb334',0]])make('stop',{offset,'stop-color':color,'stop-opacity':opacity},halo);
- const track=make('g',{},svg);for(const r of [152,164])make('circle',{r,fill:'none',stroke:'#bba47c','stroke-width':.7,opacity:.33},track);
- for(let i=0;i<60;i++)make('path',{d:'M0 -150 V-166',transform:`rotate(${i*6})`,stroke:'#bba47c','stroke-width':.6,opacity:.25},track);
- const smoke=make('g',{},svg), puffs=Array.from({length:12},()=>make('circle',{fill:'#dce5ed'},smoke));
+ const track=make('g',{},svg);for(const r of [152,164])make('circle',{r,fill:'none',stroke:'#bba47c','stroke-width':1.1,opacity:.78},track);
+ for(let i=0;i<60;i++)make('path',{d:'M0 -150 V-166',transform:`rotate(${i*6})`,stroke:'#bba47c','stroke-width':.6,opacity:.55},track);
+ const cloud=make('radialGradient',{id:'teSteam'},defs);for(const [offset,color,opacity] of [['0%','#ffffff',1],['45%','#edf3ff',.9],['75%','#b9c8df',.5],['100%','#b9c8df',0]])make('stop',{offset,'stop-color':color,'stop-opacity':opacity},cloud);
+ const smoke=make('g',{},svg), puffs=Array.from({length:24},()=>make('circle',{fill:'url(#teSteam)'},smoke));
  const cars=[];
  for(let i=6;i>=0;i--){const g=make('g',{},svg), body=make('g',{},g);cars[i]={g,body};
  const rect=(x,y,width,height,fill,rx=2)=>make('rect',{x,y,width,height,rx,fill,stroke:'#b69a68','stroke-width':.6},body);
- if(i===0){make('circle',{cx:23,cy:0,r:22,fill:'url(#teLamp)'},body);rect(-20,-10,39,20,'url(#teMetal)',5);rect(-21,-13,14,26,'#30363e');rect(-18,-8,8,6,'#ffd17e');rect(3,-5,7,10,'#77828c');make('ellipse',{cx:18,cy:0,rx:5,ry:9,fill:'#242a30',stroke:'#c2a16c'},body);make('circle',{cx:22,cy:0,r:3.5,fill:'#fff0a0'},body);make('path',{d:'M22 -10 L27 -6 V6 L22 10Z',fill:'#a74730'},body);}
- else{rect(-17,-10,34,20,'#49332e',3);rect(-19,-2,3,4,'#929292');for(let j=0;j<4;j++)rect(-12+j*7,-6,5,6,'#ffd079',1);make('path',{d:'M-13 6 H13',stroke:'#b98954'},body);}
+ if(i===0){make('circle',{cx:23,cy:0,r:22,fill:'url(#teLamp)'},body);rect(-22,-10,44,20,'url(#teMetal)',5);rect(-9,-8,27,16,'#151b23',8);for(const x of [-6,2,10])make('path',{d:`M${x} -8 v16`,stroke:'#c6a36b','stroke-width':1.2},body);make('ellipse',{cx:13,cy:0,rx:5,ry:5,fill:'#121820',stroke:'#e3b879','stroke-width':1.4},body);make('ellipse',{cx:13,cy:0,rx:2.7,ry:2.7,fill:'#090c12'},body);rect(-21,-13,14,26,'#30363e');rect(-18,-8,8,6,'#ffd17e');rect(3,-5,7,10,'#77828c');make('ellipse',{cx:18,cy:0,rx:5,ry:9,fill:'#242a30',stroke:'#c2a16c'},body);make('circle',{cx:22,cy:0,r:3.5,fill:'#fff0a0'},body);make('path',{d:'M22 -10 L27 -6 V6 L22 10Z',fill:'#a74730'},body);}
+ else{rect(-18,-10,36,20,'#38212a',3);rect(-21,-2,5,4,'#c6a36b');rect(17,-2,5,4,'#c6a36b');rect(-16,-7,32,14,'url(#teMetal)',4);for(let j=0;j<5;j++){rect(-14+j*6,-8,4.5,4,'#ffda89',.7);rect(-14+j*6,4,4.5,4,'#ffda89',.7);}make('path',{d:'M-15 -1 H15',stroke:'#777c88','stroke-width':.8},body);make('path',{d:'M-13 6 H13',stroke:'#b98954'},body);}
  for(const x of [-12,10])for(const y of [-10,10])make('rect',{x:x-3,y:y-2,width:6,height:4,rx:1,fill:'#111820'},body);
  }
+ svg.appendChild(smoke); // steam must be above the vehicles
  let enabled=false,frame=0;
  function paint(now){if(!enabled)return;const t=Date.now()/1000,sec=(t%60)*6,dir=window.secondHandReverse?-1:1,angle=dir*sec;const radius=old.offsetHeight||158;const size=400*radius/158;svg.style.width=size+'px';svg.style.height=size+'px';
- for(let i=0;i<cars.length;i++){cars[i].g.setAttribute('transform',`rotate(${angle-dir*i*15}) translate(0 -158)`);cars[i].body.setAttribute('transform',`scale(${dir} 1)`);}
- for(let i=0;i<puffs.length;i++){const age=(t*2.6+i/puffs.length)%1, a=(angle-dir*(age*24-2))*Math.PI/180;const r=158-age*13;const p=puffs[i];p.setAttribute('cx',Math.sin(a)*r);p.setAttribute('cy',-Math.cos(a)*r);p.setAttribute('r',2+age*6);p.setAttribute('opacity',.45*(1-age));}
+ for(let i=0;i<cars.length;i++){cars[i].g.setAttribute('transform',`rotate(${angle-dir*i*14.5}) translate(0 -158)`);cars[i].body.setAttribute('transform',`scale(${dir} 1)`);}
+ for(let i=0;i<puffs.length;i++){const age=(t*.85+i/puffs.length)%1;const a=(angle+dir*(4.7-age*31))*Math.PI/180;const r=158-age*15+Math.sin(i*2.4+t*2)*age*4;const p=puffs[i];p.setAttribute('cx',Math.sin(a)*r);p.setAttribute('cy',-Math.cos(a)*r);p.setAttribute('r',3.8+age*11);p.setAttribute('opacity',Math.min(1,age*12+.35)*Math.pow(1-age,.8)*.88);}
  frame=requestAnimationFrame(paint);}
  function set(value){enabled=!!value;cancelAnimationFrame(frame);pivot.classList.toggle('time-express-active',enabled);btn.setAttribute('aria-pressed',String(enabled));btn.textContent='🚂 타임 익스프레스 · '+(enabled?'ON':'OFF');try{localStorage.setItem('timeRelayExpressEnabled',enabled?'1':'0')}catch(e){}if(enabled)paint();}
  window.toggleTimeExpress=()=>{set(!enabled);const group=document.getElementById('secondHandPresetGroup');if(group)group.hidden=true;};
