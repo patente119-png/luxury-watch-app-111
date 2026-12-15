@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>TIME RELAY · V22.73-R6 TIME EXPRESS 시험</title>
+  <title>TIME RELAY · V22.73-R7 TIME EXPRESS 시험</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -2066,9 +2066,9 @@ window.addEventListener('DOMContentLoaded', async () => {
 <g transform="rotate(-10 62 324)"><rect x="26" y="309" width="80" height="48" rx="2" fill="#b59a72" opacity=".8"/><path d="M26 309L66 338 106 309" stroke="#735a40" fill="none"/></g><rect width="380" height="440" fill="url(#rcShade)"/></svg></div>
                 </div>
                 <img src="투명로고.png" class="brand-logo" alt="돌아보니 보이는 인생" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><svg class="brand-logo" aria-label="돌아보니 보이는 인생" style="display:none" xmlns="http://www.w3.org/2000/svg" width="680" height="310" viewBox="0 0 680 310"><defs><linearGradient id="brandLogoGold" x2="0" y2="1"><stop stop-color="#f5e7bd"/><stop offset="1" stop-color="#c8a66a"/></linearGradient></defs><g fill="url(#brandLogoGold)" text-anchor="middle" font-family="Nanum Myeongjo, Noto Serif KR, Batang, serif" font-weight="700"><text x="340" y="104" font-size="94">돌아보니</text><text x="340" y="205" font-size="94">보이는 인생</text><text x="340" y="278" font-family="Georgia, serif" font-size="30" font-weight="400" letter-spacing="3">Life Reflections</text></g></svg>
-                <span id="relayVersion29">V22.73-R6</span>
+                <span id="relayVersion29">V22.73-R7</span>
                 <div class="top-controls">
-                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.73-R6">⚙️</button>
+                  <button type="button" id="mainMenuBtn" class="btn-menu-main" onclick="toggleControlPanel('mainMenuPanel', event)" title="설정 · TIME RELAY V22.73-R7">⚙️</button>
 
                   <div id="mainMenuPanel" class="control-panel" style="left:41px;top:0" hidden>
                     <button type="button" class="btn-custom" onclick="toggleSubPanel('backgroundPanel', event)">꾸미기</button>
@@ -2153,7 +2153,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                     <button type="button" id="stopAudioBtn" class="btn-custom" disabled onclick="stopRecordedAudio()" title="녹음 및 화면녹화 결과물 재생 중지">■ 중지</button>
                     <button type="button" id="mixMic49" class="btn-custom" aria-pressed="false" onclick="toggleMixMic49(event)">🎙 배경음악 + 목소리 · OFF</button>
                     <button type="button" id="screenRecordBtn" class="btn-custom" onclick="toggleScreenRecording()">🎥 화면녹화</button>
-                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.73-R6</div>
+                    <div id="screenRecordDiagnostic" role="status" aria-live="polite" style="font-size:10px;color:#fcd34d;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:3px">녹화 대기 · V22.73-R7</div>
                     <button type="button" id="screenPreview51" class="btn-custom" disabled>▶ 녹화영상 미리보기</button>
                     <button type="button" id="screenSave51" class="btn-custom" disabled>💾 녹화파일 저장</button>
                     <button type="button" id="screenRecordFileBtn" class="btn-custom" onclick="openScreenRecordingFilePicker()">📂 녹화파일 불러오기</button>
@@ -3583,7 +3583,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
     }
     // V22.31: recording lifecycle and visible diagnostics, isolated from other audio.
     let screenMediaRecorder=null, screenRecordStream=null, screenRecordState='idle', screenRecordSession=0;
-    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.73-R6';
+    let screenRecordTimer=null, screenRecordMessage='녹화 대기 · V22.73-R7';
     let releaseScreenLock=null, screenHealthTimer=null;
     let mixMic49=false, mixMicStream49=null, mixContext49=null, mixOutput49=null;
     // V22.57: screen recording owns only its own audio graph and cloned microphone tracks.
@@ -4719,7 +4719,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
       widget.style.visibility='visible';
       widget.style.opacity='1';
 
-      // V22.73-R6: a temporary resize or subpixel edge overflow must not reset the date to the top.
+      // V22.73-R7: a temporary resize or subpixel edge overflow must not reset the date to the top.
       const b=getSafeBounds(widget);
       if(!(b.width>0 && b.height>0 && b.w>0 && b.h>0)) return;
       if(forceDefault){
@@ -5752,7 +5752,7 @@ document.getElementById('fileMeteoriteUpload').addEventListener('change',e=>{
   const fadeDuration65=(mode,narration,seconds)=>mode==='off'||(mode==='auto'&&narration)?0:seconds;
   let activeFadeIn65=2,activeFadeOut65=3;
   const clearTimers64=()=>{clearInterval(countdown64);clearTimeout(deadline64);countdown64=deadline64=null;};
-  const status64=message=>{if(screenRecordState==='recording')setScreenRecordState('recording',message+' · V22.73-R6');};
+  const status64=message=>{if(screenRecordState==='recording')setScreenRecordState('recording',message+' · V22.73-R7');};
   const valid64=p=>!!p&&p===pending64&&p.session===screenRecordSession&&screenRecordState==='recording'&&screenMediaRecorder?.state==='recording'&&p.stream.getAudioTracks().some(t=>t.readyState==='live');
   const ready64=p=>valid64(p)&&attempt64&&micReady64&&speechReady64&&mediaRecorder?.state==='recording'&&liveSpeechRecognitionActive;
   const cancelGate64=()=>{clearTimers64();pending64=null;attempt64=false;micReady64=speechReady64=false;};
@@ -6017,7 +6017,17 @@ body.longform61 #recordingCaptionOverlay.rollingCaption62{max-height:min(2.5em,v
  let enabled=false,frame=0;
  function paint(now){if(!enabled)return;const t=Date.now()/1000,sec=(t%60)*6,dir=window.secondHandReverse?-1:1,angle=dir*sec;const radius=old.offsetHeight||158;const size=400*radius/158*.91;svg.style.width=size+'px';svg.style.height=size+'px';
  for(let i=0;i<cars.length;i++){cars[i].g.setAttribute('transform',`rotate(${angle-dir*i*17.0}) translate(0 -158)`);cars[i].body.setAttribute('transform',`scale(${dir} 1)`);}
- for(let i=0;i<puffs.length;i++){const age=(t*.38+i/puffs.length)%1;const a=(angle+dir*(5-age*34))*Math.PI/180;const r=158+age*31+Math.sin(i*2.4)*age*4;const p=puffs[i];const z=11+age*33;const x=Math.sin(a)*r,y=-Math.cos(a)*r;p.setAttribute('x',-z/2);p.setAttribute('y',-z/2);p.setAttribute('width',z);p.setAttribute('height',z);p.setAttribute('transform',`translate(${x} ${y}) rotate(${angle+ i*47})`);p.setAttribute('opacity',Math.min(1,age*20+.25)*Math.pow(1-age,.65)*.96);}
+ // R7: chimney tip in locomotive sprite is approximately (+31,-14) in local coordinates.
+ for(let i=0;i<puffs.length;i++){
+  const age=(t*.38+i/puffs.length)%1;
+  const a=(angle-dir*age*27)*Math.PI/180;
+  const tangent=dir*(31-age*12), r=172+age*13+Math.sin(i*2.4)*age*3;
+  const x=Math.sin(a)*r+Math.cos(a)*tangent,y=-Math.cos(a)*r+Math.sin(a)*tangent;
+  const p=puffs[i],z=9+age*34;
+  p.setAttribute('x',-z/2);p.setAttribute('y',-z/2);p.setAttribute('width',z);p.setAttribute('height',z);
+  p.setAttribute('transform',`translate(${x} ${y}) rotate(${angle+i*47})`);
+  p.setAttribute('opacity',Math.min(1,.75+age*8)*Math.pow(1-age,.72));
+ }
  for(let i=0;i<lowSteam.length;i++){const age=(t*.31+i/lowSteam.length)%1;const a=(angle-dir*(17+i*8+age*7))*Math.PI/180;const r=166+age*7;const p=lowSteam[i];p.setAttribute('cx',Math.sin(a)*r);p.setAttribute('cy',-Math.cos(a)*r);p.setAttribute('r',4+age*8);p.setAttribute('opacity',.20*Math.sin(Math.PI*age));}
  for(let i=0;i<couplers.length;i++){const a=(angle-dir*(i+.5)*17)*Math.PI/180;const x=Math.sin(a)*158,y=-Math.cos(a)*158,dx=Math.cos(a)*5,dy=Math.sin(a)*5;const d=`M${x-dx} ${y-dy} L${x+dx} ${y+dy}`;couplers[i].setAttribute('d',d);couplers[i].previousSibling.setAttribute('d',d);}
  for(let i=0;i<sparks.length;i++)sparks[i].setAttribute('opacity',.45+.55*Math.pow((1+Math.sin(t*2+i*1.7))/2,3));
